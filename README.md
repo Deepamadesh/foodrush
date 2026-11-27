@@ -38,15 +38,6 @@ Backend integrations support application data operations. Refer to the source co
 ## 🧪 Testing
 Testing covers application functionality, including authentication, ordering, and checkout. Automated test results should be verified before submission.
 
-## 📸 Screenshots
-Add screenshots of the homepage, restaurant menu, cart, checkout, and order tracking.
-
-## 👥 Demo Accounts
-Add non-sensitive demo account credentials for customer, restaurant, and admin roles.
-
-## ⚠️ Known Limitations
-Document any incomplete integrations or features identified during testing.
-
 ## 🌐 Live Demo
 [View FoodRush](https://foodrush-screenshot-studio.lovable.app)
 
