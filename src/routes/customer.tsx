@@ -119,9 +119,9 @@ function CustomerPortalPage() {
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-primary">Customer Portal</p>
-          <h1 className="text-3xl font-extrabold tracking-tight">
-            Hello, {(currentUser?.name ?? "Foodie").split(" ")[0]}!
+          <p className="eyebrow">Personal Food Journal</p>
+          <h1 className="font-display text-4xl sm:text-5xl tracking-tight mt-1">
+            What’s on your plate today, {(currentUser?.name ?? "Foodie").split(" ")[0]}?
           </h1>
           <p className="text-xs text-muted-foreground mt-0.5 flex items-center gap-1">
             <MapPin className="size-3.5 text-primary" /> Delivering to {state.activeCity} · {loyaltyTier} Member
@@ -156,7 +156,7 @@ function CustomerPortalPage() {
       {tab === "overview" && (
         <div className="space-y-6">
           {activeOrder && (
-            <div className="flex flex-col justify-between gap-4 rounded-2xl bg-gradient-to-r from-navy-deep to-orange-950 p-5 text-white sm:flex-row sm:items-center">
+            <div className="flex flex-col justify-between gap-4 rounded-xl border border-border bg-[#302E2A] p-6 text-[#FAF9F6] sm:flex-row sm:items-center">
               <div>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/25 px-2.5 py-0.5 text-[10px] font-bold text-emerald-300">
                   <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" /> ACTIVE ORDER · {activeOrder.id}

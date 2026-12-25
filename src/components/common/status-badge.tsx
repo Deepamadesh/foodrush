@@ -5,15 +5,15 @@ const STATUS_CONFIG: Record<
   OrderStatus,
   { label: string; className: string; icon: typeof Clock }
 > = {
-  placed: { label: "Order Placed", className: "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/50 dark:text-blue-300 dark:border-blue-800", icon: Clock },
-  confirmed: { label: "Confirmed", className: "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800", icon: CheckCircle2 },
-  preparing: { label: "Preparing", className: "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800", icon: ChefHat },
-  ready: { label: "Ready for Pickup", className: "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/50 dark:text-purple-300 dark:border-purple-800", icon: PackageCheck },
-  picked_up: { label: "Picked Up", className: "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800", icon: Truck },
-  out_for_delivery: { label: "Out for Delivery", className: "bg-orange-50 text-orange-700 border-orange-200 dark:bg-orange-950/50 dark:text-orange-300 dark:border-orange-800", icon: Truck },
-  delivered: { label: "Delivered", className: "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800", icon: CheckCircle2 },
-  rejected: { label: "Rejected", className: "bg-red-50 text-red-700 border-red-200 dark:bg-red-950/50 dark:text-red-300 dark:border-red-800", icon: XCircle },
-  cancelled: { label: "Cancelled", className: "bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700", icon: AlertCircle },
+  placed: { label: "Order Placed", className: "bg-[#F2EFE8] text-[#302E2A] border-[#E8E4DC]", icon: Clock },
+  confirmed: { label: "Confirmed", className: "bg-[#E9DDAF]/45 text-[#302E2A] border-[#E9DDAF]", icon: CheckCircle2 },
+  preparing: { label: "Preparing", className: "bg-[#D9AC78]/20 text-[#7A562B] border-[#D9AC78]/40", icon: ChefHat },
+  ready: { label: "Ready for Pickup", className: "bg-[#A6B49A]/25 text-[#3E4F34] border-[#A6B49A]/50", icon: PackageCheck },
+  picked_up: { label: "Picked Up", className: "bg-[#A6B49A]/30 text-[#3E4F34] border-[#A6B49A]/50", icon: Truck },
+  out_for_delivery: { label: "On the Way", className: "bg-[#CB917C]/20 text-[#7C4634] border-[#CB917C]/45", icon: Truck },
+  delivered: { label: "Delivered", className: "bg-[#819578]/20 text-[#3F5338] border-[#819578]/45", icon: CheckCircle2 },
+  rejected: { label: "Rejected", className: "bg-[#C8847E]/20 text-[#7A3B36] border-[#C8847E]/45", icon: XCircle },
+  cancelled: { label: "Cancelled", className: "bg-[#F2EFE8] text-[#77736B] border-[#E8E4DC]", icon: AlertCircle },
 };
 
 export function OrderStatusBadge({ status }: { status: OrderStatus }) {

@@ -6,7 +6,6 @@ import {
   CheckCheck,
   ChefHat,
   ChevronDown,
-  Flame,
   LogOut,
   Menu,
   Moon,
@@ -31,11 +30,11 @@ import type { UserRole } from "@/types/foodrush";
 
 const PUBLIC_ROLES: UserRole[] = ["customer", "restaurant", "delivery"];
 
-const ROLE_META: Record<UserRole, { label: string; route: string; icon: typeof UserRound; badge: string }> = {
-  customer: { label: "Customer", route: "/customer", icon: UserRound, badge: "bg-orange-100 text-orange-700 dark:bg-orange-950/60 dark:text-orange-300" },
-  restaurant: { label: "Restaurant", route: "/restaurant-panel", icon: ChefHat, badge: "bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300" },
-  delivery: { label: "Delivery", route: "/delivery", icon: Bike, badge: "bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300" },
-  admin: { label: "Super Admin", route: "/admin", icon: ShieldCheck, badge: "bg-violet-100 text-violet-700 dark:bg-violet-950/60 dark:text-violet-300" },
+const ROLE_META: Record<UserRole, { label: string; route: string; icon: typeof UserRound }> = {
+  customer: { label: "Customer", route: "/customer", icon: UserRound },
+  restaurant: { label: "Kitchen", route: "/restaurant-panel", icon: ChefHat },
+  delivery: { label: "Courier", route: "/delivery", icon: Bike },
+  admin: { label: "Admin", route: "/admin", icon: ShieldCheck },
 };
 
 export function FoodRushHeader() {
@@ -79,12 +78,12 @@ export function FoodRushHeader() {
     .filter((n) => n.role === "all" || n.role === activeRole)
     .slice(0, 6);
 
-  const navLinkClass = (path: string) =>
-    `rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
-      currentPath === path || (path !== "/" && currentPath.startsWith(path))
-        ? "bg-primary/10 text-primary"
-        : "text-foreground/75 hover:bg-muted hover:text-foreground"
+  const navLinkClass = (path: string) => {
+    const isActive = currentPath === path || (path !== "/" && currentPath.startsWith(path));
+    return `relative py-1 text-[12px] font-medium uppercase tracking-[0.12em] transition-colors ${
+      isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground"
     }`;
+  };
 
   const handleRoleSelect = (role: UserRole) => {
     switchRole(role);
@@ -94,45 +93,49 @@ export function FoodRushHeader() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-border/70 bg-background/90 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
-          {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 shrink-0 group">
-            <div className="flex size-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-orange-600 shadow-sm shadow-primary/25 transition-transform group-hover:scale-105">
-              <Flame className="size-4.5 text-white" />
-            </div>
-            <div className="flex flex-col leading-none">
-              <span className="font-sans text-lg font-extrabold tracking-tight text-foreground">
-                Food<span className="text-primary">Rush</span>
-              </span>
-              <span className="hidden text-[10px] font-medium tracking-wide text-muted-foreground sm:block">
-                Cravings Delivered
-              </span>
-            </div>
+      <header className="sticky top-0 z-40 border-b border-border bg-background/92 backdrop-blur-md">
+        <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-5 sm:px-8">
+          {/* Editorial Wordmark */}
+          <Link to="/" className="flex items-baseline gap-1.5 shrink-0">
+            <span className="font-display text-[26px] tracking-tight text-foreground">
+              FoodRush
+            </span>
+            <span className="size-1.5 rounded-full bg-[#CB917C] inline-block" aria-hidden="true" />
           </Link>
 
-          {/* Desktop Public Nav */}
-          <nav className="hidden items-center gap-1 lg:flex">
-            <Link to="/" className={navLinkClass("/")}>Home</Link>
-            <Link to="/explore" className={navLinkClass("/explore")}>Explore Food</Link>
-            <Link to="/restaurants" className={navLinkClass("/restaurants")}>Restaurants</Link>
-            <Link to="/offers" className={navLinkClass("/offers")}>Offers</Link>
-            <Link to="/community" className={navLinkClass("/community")}>Community</Link>
+          {/* Minimal Center Navigation */}
+          <nav className="hidden items-center gap-8 lg:flex">
+            {[
+              ["/", "Home"],
+              ["/explore", "Dishes"],
+              ["/restaurants", "Restaurants"],
+              ["/offers", "Offers"],
+              ["/community", "Journal"],
+            ].map(([to, label]) => {
+              const isActive = currentPath === to || (to !== "/" && currentPath.startsWith(to!));
+              return (
+                <Link key={to} to={to as "/"} className={navLinkClass(to!)}>
+                  {label}
+                  {isActive && (
+                    <span className="absolute inset-x-0 -bottom-[22px] h-px bg-foreground" />
+                  )}
+                </Link>
+              );
+            })}
           </nav>
 
-          {/* Right Controls */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
-            {/* Portal Switcher */}
+          {/* Quiet Utility Controls */}
+          <div className="flex items-center gap-2 sm:gap-3">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="outline" size="sm" className="hidden gap-1.5 rounded-full border-border/80 sm:flex">
-                  <roleInfo.icon className="size-3.5 text-primary" />
-                  <span className="text-xs font-semibold">{roleInfo.label}</span>
+                <button className="hidden items-center gap-1.5 border border-border bg-card px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-foreground transition-colors hover:bg-secondary sm:flex rounded-full">
+                  <roleInfo.icon className="size-3 text-[#819578]" />
+                  <span>{roleInfo.label}</span>
                   <ChevronDown className="size-3 text-muted-foreground" />
-                </Button>
+                </button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-52">
-                <DropdownMenuLabel className="text-xs text-muted-foreground">Switch Demo Portal</DropdownMenuLabel>
+              <DropdownMenuContent align="end" className="w-48 bg-card border-border">
+                <DropdownMenuLabel className="eyebrow px-2.5 py-1.5">View Portal</DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 {PUBLIC_ROLES.map((role) => {
                   const meta = ROLE_META[role];
@@ -141,49 +144,52 @@ export function FoodRushHeader() {
                     <DropdownMenuItem
                       key={role}
                       onClick={() => handleRoleSelect(role)}
-                      className="flex items-center justify-between cursor-pointer"
+                      className="flex items-center justify-between text-xs cursor-pointer"
                     >
                       <span className="flex items-center gap-2">
-                        <Icon className="size-4 text-primary" />
-                        {meta.label} Portal
+                        <Icon className="size-3.5 text-[#77736B]" />
+                        {meta.label}
                       </span>
-                      {activeRole === role && <span className="size-1.5 rounded-full bg-primary" />}
+                      {activeRole === role && <span className="size-1.5 rounded-full bg-[#819578]" />}
                     </DropdownMenuItem>
                   );
                 })}
               </DropdownMenuContent>
             </DropdownMenu>
 
-            {/* Theme toggle */}
-            <Button variant="ghost" size="icon" onClick={toggleDark} aria-label="Toggle theme" className="size-9 rounded-full">
+            <button
+              onClick={toggleDark}
+              aria-label="Toggle theme"
+              className="flex size-8 items-center justify-center rounded-full text-foreground/75 hover:bg-secondary transition-colors"
+            >
               {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
-            </Button>
+            </button>
 
-            {/* Notifications */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon" className="relative size-9 rounded-full" aria-label="Notifications">
+                <button
+                  aria-label="Notifications"
+                  className="relative flex size-8 items-center justify-center rounded-full text-foreground/75 hover:bg-secondary transition-colors"
+                >
                   <Bell className="size-4" />
                   {unreadNotifications > 0 && (
-                    <span className="absolute right-1 top-1 flex size-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white">
-                      {unreadNotifications > 9 ? "9+" : unreadNotifications}
-                    </span>
+                    <span className="absolute right-1 top-1 size-2 rounded-full bg-[#CB917C]" />
                   )}
-                </Button>
+                </button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-80 p-0">
-                <div className="flex items-center justify-between border-b border-border px-3.5 py-2.5">
-                  <span className="text-sm font-semibold">Notifications</span>
+              <DropdownMenuContent align="end" className="w-80 bg-card border-border p-0">
+                <div className="flex items-center justify-between border-b border-border px-4 py-3">
+                  <span className="eyebrow">Dispatches</span>
                   <button
                     onClick={markAllNotificationsRead}
-                    className="flex items-center gap-1 text-xs font-medium text-primary hover:underline"
+                    className="flex items-center gap-1 text-[11px] font-medium text-muted-foreground hover:text-foreground"
                   >
-                    <CheckCheck className="size-3.5" /> Mark all read
+                    <CheckCheck className="size-3" /> Clear all
                   </button>
                 </div>
-                <div className="max-h-72 overflow-y-auto divide-y divide-border/60">
+                <div className="max-h-72 overflow-y-auto divide-y divide-border">
                   {visibleNotifs.length === 0 ? (
-                    <p className="p-4 text-center text-xs text-muted-foreground">No notifications yet.</p>
+                    <p className="p-5 text-center text-xs text-muted-foreground">Quiet for now.</p>
                   ) : (
                     visibleNotifs.map((n) => (
                       <button
@@ -192,8 +198,8 @@ export function FoodRushHeader() {
                           markNotificationRead(n.id);
                           if (n.link) navigate({ to: n.link as "/" });
                         }}
-                        className={`flex w-full flex-col gap-0.5 px-3.5 py-2.5 text-left hover:bg-muted/60 transition-colors ${
-                          !n.isRead ? "bg-primary/5" : ""
+                        className={`flex w-full flex-col gap-0.5 px-4 py-3 text-left transition-colors hover:bg-secondary/60 ${
+                          !n.isRead ? "bg-[#F2EFE8]/70" : ""
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2">
@@ -208,120 +214,103 @@ export function FoodRushHeader() {
               </DropdownMenuContent>
             </DropdownMenu>
 
-            {/* Cart button */}
-            <Button
-              variant="ghost"
-              size="icon"
+            <button
               onClick={() => setCartOpen(true)}
-              className="relative size-9 rounded-full"
-              aria-label={`Open cart, ${cartTotals.itemCount} items`}
+              aria-label={`Open basket, ${cartTotals.itemCount} items`}
+              className="relative flex items-center gap-1.5 rounded-full border border-foreground bg-foreground px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-background transition-opacity hover:opacity-85"
             >
-              <ShoppingBag className="size-4.5" />
+              <ShoppingBag className="size-3.5" />
+              <span className="hidden sm:inline">Basket</span>
               {cartTotals.itemCount > 0 && (
-                <span className="absolute -right-0.5 -top-0.5 flex size-4.5 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white shadow-sm">
-                  {cartTotals.itemCount > 9 ? "9+" : cartTotals.itemCount}
+                <span className="rounded-full bg-[#E9DDAF] px-1.5 text-[10px] font-bold text-[#302E2A]">
+                  {cartTotals.itemCount}
                 </span>
               )}
-            </Button>
+            </button>
 
-            {/* Auth / User button */}
             {currentUser ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <button className="hidden items-center gap-2 rounded-full border border-border bg-muted/50 py-1 pl-1 pr-3 text-xs font-semibold hover:bg-muted transition-colors md:flex">
-                    <span className="flex size-7 items-center justify-center rounded-full bg-primary text-[11px] font-bold text-white">
-                      {currentUser.avatarInitials}
-                    </span>
-                    <span className="max-w-[90px] truncate">{currentUser.name.split(" ")[0]}</span>
+                  <button className="hidden size-8 items-center justify-center rounded-full border border-border bg-secondary text-[11px] font-semibold text-foreground md:flex">
+                    {currentUser.avatarInitials}
                   </button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-52">
+                <DropdownMenuContent align="end" className="w-48 bg-card border-border">
                   <DropdownMenuLabel>
-                    <p className="text-sm font-semibold">{currentUser.name}</p>
-                    <p className="text-xs font-normal text-muted-foreground">{currentUser.email}</p>
+                    <p className="text-xs font-semibold">{currentUser.name}</p>
+                    <p className="text-[11px] font-normal text-muted-foreground">{currentUser.email}</p>
                   </DropdownMenuLabel>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem asChild><Link to={roleInfo.route as "/"}>Open {roleInfo.label} Portal</Link></DropdownMenuItem>
-                  <DropdownMenuItem asChild><Link to="/orders">My Orders</Link></DropdownMenuItem>
+                  <DropdownMenuItem asChild><Link to={roleInfo.route as "/"}>My {roleInfo.label} Space</Link></DropdownMenuItem>
+                  <DropdownMenuItem asChild><Link to="/orders">Order History</Link></DropdownMenuItem>
                   <DropdownMenuItem asChild><Link to="/checkout">Checkout</Link></DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem onClick={logoutDemo} className="text-destructive focus:text-destructive">
-                    <LogOut className="mr-2 size-4" /> Sign Out
+                    <LogOut className="mr-2 size-3.5" /> Sign Out
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
             ) : (
-              <div className="hidden items-center gap-2 md:flex">
-                <Button variant="ghost" size="sm" asChild><Link to="/login">Login</Link></Button>
-                <Button size="sm" asChild className="rounded-full px-4"><Link to="/register">Get Started</Link></Button>
-              </div>
+              <Link to="/login" className="hidden text-[12px] font-medium text-foreground underline-offset-4 hover:underline md:inline">
+                Sign in
+              </Link>
             )}
 
-            {/* Mobile Menu Toggle */}
-            <Button
-              variant="ghost"
-              size="icon"
-              className="size-9 rounded-full lg:hidden"
+            <button
+              className="flex size-8 items-center justify-center rounded-full lg:hidden"
               onClick={() => setMobileOpen((v) => !v)}
               aria-label="Toggle menu"
             >
               {mobileOpen ? <X className="size-5" /> : <Menu className="size-5" />}
-            </Button>
+            </button>
           </div>
         </div>
 
-        {/* Mobile Menu */}
+        {/* Mobile Editorial Menu */}
         {mobileOpen && (
-          <div className="border-t border-border bg-card px-4 pb-5 pt-3 lg:hidden animate-in slide-in-from-top-2 duration-200">
-            <nav className="flex flex-col gap-1">
+          <div className="border-t border-border bg-background px-5 pb-6 pt-4 lg:hidden animate-editorial">
+            <nav className="flex flex-col divide-y divide-border">
               {[
                 ["/", "Home"],
-                ["/explore", "Explore Food"],
+                ["/explore", "Dishes"],
                 ["/restaurants", "Restaurants"],
                 ["/offers", "Offers"],
-                ["/community", "Community"],
-                ["/orders", "My Orders"],
+                ["/community", "Journal"],
+                ["/orders", "Order History"],
               ].map(([to, label]) => (
                 <Link
                   key={to}
                   to={to as "/"}
                   onClick={() => setMobileOpen(false)}
-                  className="rounded-xl px-3 py-2 text-sm font-medium hover:bg-muted"
+                  className="py-3 font-display text-2xl text-foreground"
                 >
                   {label}
                 </Link>
               ))}
             </nav>
-            <div className="mt-3 border-t border-border pt-3">
-              <p className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                Switch Portal (Demo)
-              </p>
-              <div className="grid grid-cols-2 gap-2">
-                {PUBLIC_ROLES.map((role) => {
-                  const meta = ROLE_META[role];
-                  const Icon = meta.icon;
-                  return (
-                    <button
-                      key={role}
-                      onClick={() => handleRoleSelect(role)}
-                      className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition-colors ${
-                        activeRole === role ? "border-primary bg-primary/10 text-primary" : "border-border hover:bg-muted"
-                      }`}
-                    >
-                      <Icon className="size-3.5" />
-                      {meta.label}
-                    </button>
-                  );
-                })}
-              </div>
+            <div className="mt-5 grid grid-cols-3 gap-2">
+              {PUBLIC_ROLES.map((role) => {
+                const meta = ROLE_META[role];
+                return (
+                  <button
+                    key={role}
+                    onClick={() => handleRoleSelect(role)}
+                    className={`rounded-full border px-2 py-2 text-[11px] font-semibold uppercase tracking-wider ${
+                      activeRole === role ? "border-foreground bg-foreground text-background" : "border-border"
+                    }`}
+                  >
+                    {meta.label}
+                  </button>
+                );
+              })}
             </div>
             {!currentUser && (
-              <div className="mt-3 flex gap-2">
-                <Button variant="outline" className="flex-1" asChild onClick={() => setMobileOpen(false)}>
-                  <Link to="/login">Login</Link>
+              <div className="mt-4 flex gap-2">
+                <Button variant="outline" className="flex-1 rounded-full" asChild onClick={() => setMobileOpen(false)}>
+                  <Link to="/login">Sign in</Link>
                 </Button>
-                <Button className="flex-1" asChild onClick={() => setMobileOpen(false)}>
-                  <Link to="/register">Get Started</Link>
+                <Button className="flex-1 rounded-full" asChild onClick={() => setMobileOpen(false)}>
+                  <Link to="/register">Join</Link>
                 </Button>
               </div>
             )}

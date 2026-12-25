@@ -125,52 +125,49 @@ export function App() {
 
   if (!authed) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-950 via-violet-950 to-slate-900 p-4">
-        <div className="w-full max-w-md rounded-3xl border border-white/10 bg-white p-8 shadow-2xl">
-          <div className="text-center mb-6">
-            <div className="mx-auto mb-3 flex size-14 items-center justify-center rounded-2xl bg-violet-600 text-white shadow-lg shadow-violet-600/30">
-              <ShieldCheck className="size-8" />
-            </div>
-            <p className="text-[11px] font-bold uppercase tracking-widest text-violet-600">
-              FoodRush · Private Console
+      <div className="min-h-screen flex items-center justify-center bg-[#FAF9F6] p-4">
+        <div className="w-full max-w-md rounded-xl border border-[#E8E4DC] bg-[#FFFDF9] p-9 shadow-sm">
+          <div className="text-center mb-7">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#77736B]">
+              FoodRush · Operations
             </p>
-            <h1 className="mt-1 text-2xl font-extrabold text-slate-900">Super Admin Sign In</h1>
-            <p className="mt-1 text-xs text-slate-500">
-              Isolated administrative application. Public users cannot access this portal.
+            <h1 className="mt-2 font-display text-4xl text-[#302E2A]">Admin Sign In</h1>
+            <p className="mt-2 text-xs text-[#77736B]">
+              Private console for platform management and approvals.
             </p>
           </div>
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">Admin Email</label>
+              <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[#77736B]">Admin Email</label>
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20"
+                className="w-full rounded-lg border border-[#E8E4DC] bg-[#FAF9F6] px-3.5 py-2.5 text-sm focus:border-[#302E2A] focus:outline-none"
                 required
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">Password</label>
+              <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[#77736B]">Password</label>
               <input
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter password"
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20"
+                className="w-full rounded-lg border border-[#E8E4DC] bg-[#FAF9F6] px-3.5 py-2.5 text-sm focus:border-[#302E2A] focus:outline-none"
                 required
               />
             </div>
-            {error && <p className="rounded-xl bg-red-50 border border-red-200 px-3 py-2 text-xs text-red-700">{error}</p>}
+            {error && <p className="rounded-lg bg-[#C8847E]/15 border border-[#C8847E]/40 px-3 py-2 text-xs text-[#7A3B36]">{error}</p>}
             <button
               type="submit"
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-violet-600 py-3 text-sm font-bold text-white shadow-md shadow-violet-600/25 hover:bg-violet-700 transition-colors cursor-pointer"
+              className="flex w-full items-center justify-center gap-2 rounded-full bg-[#302E2A] py-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#FAF9F6] hover:bg-[#46433E] transition-colors cursor-pointer"
             >
-              <Lock className="size-4" /> Unlock Admin Console
+              <Lock className="size-3.5" /> Enter Console
             </button>
           </form>
-          <p className="mt-5 text-center text-[11px] text-slate-400">
-            Demo email: <span className="font-semibold text-slate-600">admin@foodrush.in</span>
+          <p className="mt-6 text-center text-[11px] text-[#77736B]">
+            Demo email: <span className="font-semibold text-[#302E2A]">admin@foodrush.in</span>
           </p>
         </div>
       </div>
@@ -195,38 +192,37 @@ export function App() {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
-          <div className="flex items-center gap-3">
-            <div className="flex size-9 items-center justify-center rounded-xl bg-violet-600 text-white">
-              <ShieldCheck className="size-5" />
-            </div>
-            <div>
-              <p className="text-sm font-extrabold leading-tight">FoodRush <span className="text-violet-600">Admin</span></p>
-              <p className="text-[11px] text-slate-500">Standalone Platform Console</p>
-            </div>
+    <div className="min-h-screen bg-[#FAF9F6] text-[#302E2A]">
+      <header className="sticky top-0 z-30 border-b border-[#E8E4DC] bg-[#FAF9F6]/95 backdrop-blur">
+        <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-5 sm:px-8">
+          <div className="flex items-baseline gap-2">
+            <span className="font-display text-2xl">FoodRush</span>
+            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#77736B]">Admin</span>
           </div>
-          <div className="flex items-center gap-3">
-            <span className="hidden text-xs font-medium text-slate-500 sm:block">{email}</span>
+          <div className="flex items-center gap-4">
+            <span className="hidden text-xs text-[#77736B] sm:block">{email}</span>
             <button
               onClick={() => setAuthed(false)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-100 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#E8E4DC] bg-[#FFFDF9] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#302E2A] hover:bg-[#F2EFE8] cursor-pointer"
             >
-              <LogOut className="size-3.5" /> Sign Out
+              <LogOut className="size-3" /> Sign Out
             </button>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-6">
-        <div className="flex gap-1.5 overflow-x-auto pb-2 border-b border-slate-200">
+      <main className="mx-auto max-w-7xl px-5 py-10 sm:px-8 space-y-8">
+        <div>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#77736B]">Platform Operations</p>
+          <h1 className="mt-1 font-display text-4xl sm:text-5xl">FoodRush, at a glance.</h1>
+        </div>
+        <div className="flex gap-2 overflow-x-auto pb-3 border-b border-[#E8E4DC]">
           {tabs.map((t) => (
             <button
               key={t.id}
               onClick={() => setTab(t.id)}
               className={`flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-colors cursor-pointer ${
-                tab === t.id ? "bg-violet-600 text-white shadow-sm" : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-100"
+                tab === t.id ? "bg-[#302E2A] text-[#FAF9F6]" : "bg-[#FFFDF9] border border-[#E8E4DC] text-[#77736B] hover:text-[#302E2A]"
               }`}
             >
               <t.icon className="size-3.5" /> {t.label}
@@ -257,15 +253,15 @@ export function App() {
                   <AreaChart data={MONTHLY}>
                     <defs>
                       <linearGradient id="gmv" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#7c3aed" stopOpacity={0.3} />
-                        <stop offset="95%" stopColor="#7c3aed" stopOpacity={0} />
+                        <stop offset="5%" stopColor="#819578" stopOpacity={0.32} />
+                        <stop offset="95%" stopColor="#819578" stopOpacity={0} />
                       </linearGradient>
                     </defs>
-                    <CartesianGrid strokeDasharray="3 3" strokeOpacity={0.3} />
-                    <XAxis dataKey="month" fontSize={12} />
-                    <YAxis fontSize={12} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#E8E4DC" />
+                    <XAxis dataKey="month" fontSize={12} stroke="#77736B" />
+                    <YAxis fontSize={12} stroke="#77736B" />
                     <Tooltip formatter={(v: number) => `₹${v.toLocaleString("en-IN")}`} />
-                    <Area type="monotone" dataKey="revenue" stroke="#7c3aed" strokeWidth={2.5} fill="url(#gmv)" />
+                    <Area type="monotone" dataKey="revenue" stroke="#819578" strokeWidth={2} fill="url(#gmv)" />
                   </AreaChart>
                 </ResponsiveContainer>
               </div>
@@ -438,8 +434,8 @@ export function App() {
                   <XAxis dataKey="month" fontSize={12} />
                   <YAxis fontSize={12} />
                   <Tooltip />
-                  <Bar dataKey="orders" fill="#7c3aed" radius={[6, 6, 0, 0]} name="Orders" />
-                  <Bar dataKey="users" fill="#ea580c" radius={[6, 6, 0, 0]} name="Users" />
+                  <Bar dataKey="orders" fill="#A6B49A" radius={[4, 4, 0, 0]} name="Orders" />
+                  <Bar dataKey="users" fill="#CB917C" radius={[4, 4, 0, 0]} name="Users" />
                 </BarChart>
               </ResponsiveContainer>
             </div>

@@ -25,7 +25,7 @@ export function TrackingMap({
   const riderY = (1 - t) * (1 - t) * p0.y + 2 * (1 - t) * t * p1.y + t * t * p2.y;
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-slate-50 via-orange-50/40 to-slate-100 dark:from-slate-900 dark:via-slate-800/80 dark:to-slate-900">
+    <div className="relative overflow-hidden rounded-xl border border-border bg-[#F2EFE8]">
       <div className="absolute left-3 top-3 z-10 flex items-center gap-2 rounded-full bg-background/90 px-3 py-1 text-xs font-medium shadow-sm backdrop-blur border border-border/70">
         <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
         Simulated Route View · Demo Coordinates
@@ -62,8 +62,8 @@ export function TrackingMap({
         {/* Active progress route */}
         <path
           d="M 65 165 Q 240 30 435 145"
-          stroke="#ea580c"
-          strokeWidth="5"
+          stroke="#CB917C"
+          strokeWidth="4"
           fill="none"
           strokeLinecap="round"
           pathLength={100}

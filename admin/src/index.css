@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
 body {
-  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  background-color: #faf9f6;
+  color: #302e2a;
+}
+
+.font-display {
+  font-family: "DM Serif Display", Georgia, serif;
 }

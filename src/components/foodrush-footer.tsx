@@ -1,67 +1,61 @@
 import { Link } from "@tanstack/react-router";
-import { Flame, Leaf, RotateCcw, ShieldCheck } from "lucide-react";
+import { RotateCcw } from "lucide-react";
 import { useFoodRush } from "@/context/foodrush-store";
 
 export function FoodRushFooter() {
   const { resetDemoData } = useFoodRush();
 
   return (
-    <footer className="border-t border-white/10 bg-navy-deep text-white">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          <div>
-            <div className="flex items-center gap-2 mb-3">
-              <div className="flex size-8 items-center justify-center rounded-lg bg-primary">
-                <Flame className="size-4 text-white" />
-              </div>
-              <span className="font-sans text-xl font-extrabold tracking-tight">
-                Food<span className="text-primary">Rush</span>
-              </span>
+    <footer className="border-t border-border bg-secondary text-foreground">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
+          <div className="lg:col-span-5 space-y-4">
+            <div className="flex items-baseline gap-1.5">
+              <span className="font-display text-4xl tracking-tight">FoodRush</span>
+              <span className="size-1.5 rounded-full bg-[#CB917C]" />
             </div>
-            <p className="text-sm font-medium text-white/90">Cravings Delivered. Happiness Unlocked.</p>
-            <p className="mt-2 text-xs text-white/55 leading-relaxed">
-              Multi-portal food ordering & delivery ecosystem built with interactive mock data and LocalStorage persistence.
+            <p className="max-w-xs text-sm text-muted-foreground leading-relaxed">
+              The art of good food, delivered. Curated neighbourhood kitchens, thoughtful packaging, and calm digital craft.
             </p>
           </div>
 
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-white/40 mb-3">Explore</p>
-            <ul className="space-y-2 text-sm text-white/70">
-              <li><Link to="/explore" className="hover:text-white transition-colors">Explore Food</Link></li>
-              <li><Link to="/restaurants" className="hover:text-white transition-colors">All Restaurants</Link></li>
-              <li><Link to="/offers" className="hover:text-white transition-colors">Offers & Coupons</Link></li>
-              <li><Link to="/community" className="hover:text-white transition-colors">FoodRush Community</Link></li>
-              <li><Link to="/orders" className="hover:text-white transition-colors">Track Orders</Link></li>
+          <div className="lg:col-span-2 space-y-3">
+            <p className="eyebrow">Explore</p>
+            <ul className="space-y-2.5 text-sm text-foreground/80">
+              <li><Link to="/explore" className="hover:text-foreground hover:underline underline-offset-4">All Dishes</Link></li>
+              <li><Link to="/restaurants" className="hover:text-foreground hover:underline underline-offset-4">Restaurants</Link></li>
+              <li><Link to="/offers" className="hover:text-foreground hover:underline underline-offset-4">Seasonal Offers</Link></li>
+              <li><Link to="/community" className="hover:text-foreground hover:underline underline-offset-4">Food Journal</Link></li>
             </ul>
           </div>
 
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-white/40 mb-3">Portals</p>
-            <ul className="space-y-2 text-sm text-white/70">
-              <li><Link to="/customer" className="hover:text-white transition-colors">Customer Portal</Link></li>
-              <li><Link to="/restaurant-panel" className="hover:text-white transition-colors">Restaurant Owner Portal</Link></li>
-              <li><Link to="/delivery" className="hover:text-white transition-colors">Delivery Partner Portal</Link></li>
+          <div className="lg:col-span-2 space-y-3">
+            <p className="eyebrow">Spaces</p>
+            <ul className="space-y-2.5 text-sm text-foreground/80">
+              <li><Link to="/customer" className="hover:text-foreground hover:underline underline-offset-4">Customer</Link></li>
+              <li><Link to="/restaurant-panel" className="hover:text-foreground hover:underline underline-offset-4">Kitchen Portal</Link></li>
+              <li><Link to="/delivery" className="hover:text-foreground hover:underline underline-offset-4">Courier Portal</Link></li>
+              <li><Link to="/orders" className="hover:text-foreground hover:underline underline-offset-4">Order Tracking</Link></li>
             </ul>
           </div>
 
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-white/40 mb-3">Demo Environment</p>
-            <div className="space-y-2.5 text-xs text-white/60">
-              <p className="flex items-center gap-2"><ShieldCheck className="size-3.5 text-emerald-400 shrink-0" /> Simulated payments, AI & route maps</p>
-              <p className="flex items-center gap-2"><Leaf className="size-3.5 text-emerald-400 shrink-0" /> Sustainability stats are illustrative</p>
-              <button
-                onClick={resetDemoData}
-                className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-white/80 hover:bg-white/10 transition-colors"
-              >
-                <RotateCcw className="size-3" /> Reset Demo Data
-              </button>
-            </div>
+          <div className="lg:col-span-3 space-y-3">
+            <p className="eyebrow">Edition</p>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              Interactive frontend edition with local browser persistence. Payments, route maps, and RushBot are simulated.
+            </p>
+            <button
+              onClick={resetDemoData}
+              className="mt-2 inline-flex items-center gap-1.5 border border-border bg-card px-3.5 py-2 text-[11px] font-semibold uppercase tracking-wider text-foreground transition-colors hover:bg-background rounded-full"
+            >
+              <RotateCcw className="size-3" /> Reset Demo State
+            </button>
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-white/40 sm:flex-row">
-          <p>© {new Date().getFullYear()} FoodRush. Frontend Demo Ecosystem.</p>
-          <p>Prices shown in INR (₹) · Data persists locally in your browser</p>
+        <div className="mt-14 flex flex-col items-start justify-between gap-3 border-t border-border pt-6 text-[11px] uppercase tracking-[0.1em] text-muted-foreground sm:flex-row sm:items-center">
+          <p>© {new Date().getFullYear()} FoodRush — Editorial Gastronomy</p>
+          <p>Prices in INR (₹)</p>
         </div>
       </div>
     </footer>

@@ -76,9 +76,9 @@ function DeliveryPortalPage() {
             <Bike className="size-6" />
           </div>
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-wider text-primary">Delivery Partner Portal</p>
-            <h1 className="text-2xl font-extrabold tracking-tight">{partner.name}</h1>
-            <p className="text-xs text-muted-foreground">{partner.vehicle} · {partner.vehicleNumber} · ★ {partner.rating}</p>
+            <p className="eyebrow">Courier Workspace</p>
+            <h1 className="font-display text-3xl sm:text-4xl tracking-tight">Every delivery has a destination.</h1>
+            <p className="text-xs text-muted-foreground">{partner.name} · {partner.vehicle} · {partner.vehicleNumber}</p>
           </div>
         </div>
         <div className="flex items-center gap-2 rounded-full border border-border px-4 py-2 text-xs font-bold">
@@ -262,7 +262,7 @@ function DeliveryPortalPage() {
                   <XAxis dataKey="day" fontSize={12} />
                   <YAxis fontSize={12} />
                   <Tooltip formatter={(v: number) => `₹${v}`} />
-                  <Bar dataKey="earnings" fill="#0284c7" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="earnings" fill="#CB917C" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

@@ -155,9 +155,9 @@ function RestaurantPanelPage() {
             <ChefHat className="size-6" />
           </div>
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-wider text-primary">Restaurant Owner Portal</p>
-            <h1 className="text-2xl font-extrabold tracking-tight">{activeRestaurant.name}</h1>
-            <p className="text-xs text-muted-foreground">{activeRestaurant.address} · Owner: {activeRestaurant.ownerName}</p>
+            <p className="eyebrow">Kitchen Operations</p>
+            <h1 className="font-display text-3xl sm:text-4xl tracking-tight">Your kitchen, in good flow.</h1>
+            <p className="text-xs text-muted-foreground">{activeRestaurant.name} · {activeRestaurant.address}</p>
           </div>
         </div>
         <div className="flex items-center gap-3">
@@ -212,15 +212,15 @@ function RestaurantPanelPage() {
                   <AreaChart data={SALES_SERIES}>
                     <defs>
                       <linearGradient id="restRev" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#ea580c" stopOpacity={0.3} />
-                        <stop offset="95%" stopColor="#ea580c" stopOpacity={0} />
+                        <stop offset="5%" stopColor="#819578" stopOpacity={0.32} />
+                        <stop offset="95%" stopColor="#819578" stopOpacity={0} />
                       </linearGradient>
                     </defs>
-                    <CartesianGrid strokeDasharray="3 3" strokeOpacity={0.25} />
-                    <XAxis dataKey="day" fontSize={12} />
-                    <YAxis fontSize={12} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#E8E4DC" />
+                    <XAxis dataKey="day" fontSize={12} stroke="#77736B" />
+                    <YAxis fontSize={12} stroke="#77736B" />
                     <Tooltip formatter={(v: number) => `₹${v.toLocaleString("en-IN")}`} />
-                    <Area type="monotone" dataKey="revenue" stroke="#ea580c" strokeWidth={2.5} fill="url(#restRev)" />
+                    <Area type="monotone" dataKey="revenue" stroke="#819578" strokeWidth={2} fill="url(#restRev)" />
                   </AreaChart>
                 </ResponsiveContainer>
               </div>
@@ -405,8 +405,8 @@ function RestaurantPanelPage() {
                   <XAxis dataKey="day" fontSize={12} />
                   <YAxis fontSize={12} />
                   <Tooltip />
-                  <Bar dataKey="orders" fill="#ea580c" radius={[6, 6, 0, 0]} name="Orders" />
-                  <Bar dataKey="cancelled" fill="#ef4444" radius={[6, 6, 0, 0]} name="Cancelled" />
+                  <Bar dataKey="orders" fill="#A6B49A" radius={[4, 4, 0, 0]} name="Orders" />
+                  <Bar dataKey="cancelled" fill="#C8847E" radius={[4, 4, 0, 0]} name="Cancelled" />
                 </BarChart>
               </ResponsiveContainer>
             </div>

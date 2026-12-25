@@ -5,19 +5,20 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * FoodRush premium design system — warm orange, white, deep navy.
- * All colors use oklch.
+ * FoodRush Editorial Gastronomy Design System
+ * Porcelain #FAF9F6 · Oat #F2EFE8 · Cream #FFFDF9 · Espresso #302E2A
+ * Warm Stone #77736B · Sage #A6B49A · Terracotta #CB917C · Butter #E9DDAF
  */
 
 @theme inline {
-  --font-display: var(--font-display);
-  --font-sans: var(--font-sans);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
+  --font-display: "DM Serif Display", Georgia, serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  --radius-2xl: 18px;
+  --radius-3xl: 22px;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -37,91 +38,158 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-navy: var(--navy);
-  --color-navy-deep: var(--navy-deep);
-  --color-rating: var(--rating);
-  --color-simmer: var(--simmer);
-  --color-success: var(--success);
-  --color-success-foreground: var(--success-foreground);
+  --color-navy: var(--espresso);
+  --color-navy-deep: var(--espresso);
+  --color-porcelain: #faf9f6;
+  --color-oat: #f2efe8;
+  --color-cream: #fffdf9;
+  --color-espresso: #302e2a;
+  --color-stone: #77736b;
+  --color-sage: #a6b49a;
+  --color-terracotta: #cb917c;
+  --color-butter: #e9ddaf;
+  --color-rating: #cb917c;
+  --color-simmer: #f2efe8;
+  --color-success: #819578;
+  --color-success-foreground: #fffdf9;
 }
 
 :root {
-  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --radius: 0.75rem;
-  --background: oklch(0.985 0.004 80);
-  --foreground: oklch(0.22 0.055 262);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.22 0.055 262);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.22 0.055 262);
-  --primary: oklch(0.68 0.19 47);
-  --primary-foreground: oklch(0.99 0.005 85);
-  --secondary: oklch(0.93 0.018 262);
-  --secondary-foreground: oklch(0.22 0.055 262);
-  --muted: oklch(0.952 0.007 80);
-  --muted-foreground: oklch(0.5 0.032 262);
-  --accent: oklch(0.95 0.04 75);
-  --accent-foreground: oklch(0.28 0.06 55);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.99 0.005 85);
-  --border: oklch(0.91 0.01 262);
-  --input: oklch(0.91 0.01 262);
-  --ring: oklch(0.68 0.19 47);
-  --navy: oklch(0.28 0.065 262);
-  --navy-deep: oklch(0.20 0.055 262);
-  --rating: oklch(0.84 0.15 88);
-  --simmer: oklch(0.96 0.06 70);
-  --success: oklch(0.55 0.15 145);
-  --success-foreground: oklch(0.99 0.005 85);
+  --font-display: "DM Serif Display", Georgia, serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --radius: 0.5rem;
+  --background: #faf9f6;
+  --foreground: #302e2a;
+  --card: #fffdf9;
+  --card-foreground: #302e2a;
+  --popover: #fffdf9;
+  --popover-foreground: #302e2a;
+  --primary: #302e2a;
+  --primary-foreground: #faf9f6;
+  --secondary: #f2efe8;
+  --secondary-foreground: #302e2a;
+  --muted: #f2efe8;
+  --muted-foreground: #77736b;
+  --accent: #e9ddaf;
+  --accent-foreground: #302e2a;
+  --destructive: #c8847e;
+  --destructive-foreground: #fffdf9;
+  --border: #e8e4dc;
+  --input: #e2ddd3;
+  --ring: #a6b49a;
+  --espresso: #302e2a;
+  --sage: #a6b49a;
+  --terracotta: #cb917c;
+  --butter: #e9ddaf;
+  --olive: #819578;
+  --apricot: #d9ac78;
+  --rose: #c8847e;
 }
 
 .dark {
-  --background: oklch(0.20 0.05 262);
-  --foreground: oklch(0.97 0.008 85);
-  --card: oklch(0.25 0.055 262);
-  --card-foreground: oklch(0.97 0.008 85);
-  --popover: oklch(0.25 0.055 262);
-  --popover-foreground: oklch(0.97 0.008 85);
-  --primary: oklch(0.70 0.19 47);
-  --primary-foreground: oklch(0.18 0.04 262);
-  --secondary: oklch(0.30 0.055 262);
-  --secondary-foreground: oklch(0.97 0.008 85);
-  --muted: oklch(0.30 0.055 262);
-  --muted-foreground: oklch(0.72 0.025 262);
-  --accent: oklch(0.31 0.05 70);
-  --accent-foreground: oklch(0.97 0.008 85);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.97 0.008 85);
-  --border: oklch(1 0 0 / 11%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.70 0.19 47);
-  --navy: oklch(0.28 0.065 262);
-  --navy-deep: oklch(0.20 0.055 262);
-  --rating: oklch(0.84 0.15 88);
-  --simmer: oklch(0.3 0.05 70);
-  --success: oklch(0.60 0.15 145);
-  --success-foreground: oklch(0.18 0.04 262);
+  --background: #23211e;
+  --foreground: #f2efe8;
+  --card: #2c2925;
+  --card-foreground: #f2efe8;
+  --popover: #2c2925;
+  --popover-foreground: #f2efe8;
+  --primary: #e9ddaf;
+  --primary-foreground: #23211e;
+  --secondary: #34312c;
+  --secondary-foreground: #f2efe8;
+  --muted: #34312c;
+  --muted-foreground: #b2ada3;
+  --accent: #3f3b35;
+  --accent-foreground: #f2efe8;
+  --destructive: #c8847e;
+  --destructive-foreground: #23211e;
+  --border: #3d3933;
+  --input: #47423b;
+  --ring: #a6b49a;
+  --espresso: #1a1815;
 }
 
 @layer base {
   * {
-    border-color: var(--color-border);
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
   }
 
   body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
+    background-color: var(--background);
+    color: var(--foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    letter-spacing: -0.005em;
   }
 
-  h1, h2, h3 {
+  h1, h2 {
     font-family: var(--font-display);
-    letter-spacing: 0.02em;
+    font-weight: 400;
+    letter-spacing: -0.015em;
   }
 }
+
+/* Editorial Eyebrow Label */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #77736b;
+}
+
+/* Editorial reveal motion */
+@keyframes editorial-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes clip-reveal {
+  from {
+    clip-path: inset(0 0 12% 0);
+    opacity: 0.4;
+    transform: scale(1.035);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-editorial {
+  animation: editorial-reveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-clip-reveal {
+  animation: clip-reveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-up {
+  animation: editorial-reveal 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.stagger-children > * {
+  animation: editorial-reveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-children > *:nth-child(2) { animation-delay: 70ms; }
+.stagger-children > *:nth-child(3) { animation-delay: 140ms; }
+.stagger-children > *:nth-child(4) { animation-delay: 210ms; }
+.stagger-children > *:nth-child(5) { animation-delay: 280ms; }
+.stagger-children > *:nth-child(6) { animation-delay: 350ms; }
 
 @utility scrollbar-hide {
   scrollbar-width: none;
@@ -130,109 +198,10 @@
   }
 }
 
-/* Premium card hover glow */
-@utility card-hover {
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-  &:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 20px 40px -12px oklch(0.68 0.19 47 / 0.15);
-    border-color: oklch(0.68 0.19 47 / 0.25);
-  }
+/* Soft editorial surface transition */
+.editorial-image {
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
 }
-
-/* Gradient text utility */
-@utility text-gradient {
-  background: linear-gradient(135deg, oklch(0.68 0.19 47), oklch(0.75 0.18 60));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Shimmer loading animation */
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-
-@utility skeleton-shimmer {
-  background: linear-gradient(
-    90deg,
-    oklch(0.952 0.007 80) 25%,
-    oklch(0.97 0.004 80) 50%,
-    oklch(0.952 0.007 80) 75%
-  );
-  background-size: 200% 100%;
-  animation: shimmer 1.5s infinite;
-}
-
-/* Pulse glow for active orders */
-@keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 0 0 oklch(0.68 0.19 47 / 0.4); }
-  50% { box-shadow: 0 0 0 8px oklch(0.68 0.19 47 / 0); }
-}
-
-@utility pulse-glow {
-  animation: pulse-glow 2s ease-in-out infinite;
-}
-
-/* Fade-up entrance */
-@keyframes fade-up {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@utility animate-fade-up {
-  animation: fade-up 0.4s ease-out both;
-}
-
-/* Stagger children */
-.stagger-children > * {
-  animation: fade-up 0.4s ease-out both;
-}
-.stagger-children > *:nth-child(1) { animation-delay: 0ms; }
-.stagger-children > *:nth-child(2) { animation-delay: 60ms; }
-.stagger-children > *:nth-child(3) { animation-delay: 120ms; }
-.stagger-children > *:nth-child(4) { animation-delay: 180ms; }
-.stagger-children > *:nth-child(5) { animation-delay: 240ms; }
-.stagger-children > *:nth-child(6) { animation-delay: 300ms; }
-
-/* Portal badge */
-@utility portal-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  border-radius: 9999px;
-  padding: 0.25rem 0.75rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
-/* Glass card */
-@utility glass-card {
-  background: oklch(1 0 0 / 0.7);
-  backdrop-filter: blur(12px);
-  border: 1px solid oklch(1 0 0 / 0.3);
-}
-
-/* Status pill */
-@utility status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  border-radius: 9999px;
-  padding: 0.2rem 0.65rem;
-  font-size: 0.7rem;
-  font-weight: 600;
-  text-transform: capitalize;
-}
-
-/* Hover lift */
-@utility hover-lift {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  &:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 28px -8px oklch(0.22 0.055 262 / 0.15);
-  }
+.group:hover .editorial-image {
+  transform: scale(1.04);
 }
