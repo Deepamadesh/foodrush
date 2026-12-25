@@ -70,15 +70,15 @@ function DeliveryPortalPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-6">
       {/* Header */}
-      <div className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 rounded-2xl border-[1.5px] border-[#111014] bg-[#111014] p-6 text-[#F8F7F4] shadow-[5px_5px_0_#9BE8C8] sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3.5">
-          <div className="flex size-12 items-center justify-center rounded-2xl bg-sky-500/15 text-sky-600">
+          <div className="flex size-12 items-center justify-center rounded-xl bg-[#9BE8C8] text-[#111014]">
             <Bike className="size-6" />
           </div>
           <div>
-            <p className="eyebrow">Courier Workspace</p>
-            <h1 className="font-display text-3xl sm:text-4xl tracking-tight">Every delivery has a destination.</h1>
-            <p className="text-xs text-muted-foreground">{partner.name} · {partner.vehicle} · {partner.vehicleNumber}</p>
+            <p className="eyebrow text-[#9BE8C8]">Courier HUD · High Contrast</p>
+            <h1 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight">{partner.name}</h1>
+            <p className="text-xs text-white/70">{partner.vehicle} · {partner.vehicleNumber}</p>
           </div>
         </div>
         <div className="flex items-center gap-2 rounded-full border border-border px-4 py-2 text-xs font-bold">
@@ -262,7 +262,7 @@ function DeliveryPortalPage() {
                   <XAxis dataKey="day" fontSize={12} />
                   <YAxis fontSize={12} />
                   <Tooltip formatter={(v: number) => `₹${v}`} />
-                  <Bar dataKey="earnings" fill="#CB917C" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="earnings" fill="#9BE8C8" stroke="#111014" strokeWidth={1.5} radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

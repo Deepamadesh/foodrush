@@ -6,56 +6,45 @@ export function FoodRushFooter() {
   const { resetDemoData } = useFoodRush();
 
   return (
-    <footer className="border-t border-border bg-secondary text-foreground">
+    <footer className="border-t-[1.5px] border-[#111014] bg-[#230F2B] text-[#F8F7F4]">
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
-          <div className="lg:col-span-5 space-y-4">
-            <div className="flex items-baseline gap-1.5">
-              <span className="font-display text-4xl tracking-tight">FoodRush</span>
-              <span className="size-1.5 rounded-full bg-[#CB917C]" />
-            </div>
-            <p className="max-w-xs text-sm text-muted-foreground leading-relaxed">
-              The art of good food, delivered. Curated neighbourhood kitchens, thoughtful packaging, and calm digital craft.
+        <div className="grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-6 space-y-4">
+            <p className="font-display text-5xl font-extrabold tracking-tight text-[#FDE067] sm:text-6xl">
+              FOODRUSH
             </p>
-          </div>
-
-          <div className="lg:col-span-2 space-y-3">
-            <p className="eyebrow">Explore</p>
-            <ul className="space-y-2.5 text-sm text-foreground/80">
-              <li><Link to="/explore" className="hover:text-foreground hover:underline underline-offset-4">All Dishes</Link></li>
-              <li><Link to="/restaurants" className="hover:text-foreground hover:underline underline-offset-4">Restaurants</Link></li>
-              <li><Link to="/offers" className="hover:text-foreground hover:underline underline-offset-4">Seasonal Offers</Link></li>
-              <li><Link to="/community" className="hover:text-foreground hover:underline underline-offset-4">Food Journal</Link></li>
-            </ul>
-          </div>
-
-          <div className="lg:col-span-2 space-y-3">
-            <p className="eyebrow">Spaces</p>
-            <ul className="space-y-2.5 text-sm text-foreground/80">
-              <li><Link to="/customer" className="hover:text-foreground hover:underline underline-offset-4">Customer</Link></li>
-              <li><Link to="/restaurant-panel" className="hover:text-foreground hover:underline underline-offset-4">Kitchen Portal</Link></li>
-              <li><Link to="/delivery" className="hover:text-foreground hover:underline underline-offset-4">Courier Portal</Link></li>
-              <li><Link to="/orders" className="hover:text-foreground hover:underline underline-offset-4">Order Tracking</Link></li>
-            </ul>
-          </div>
-
-          <div className="lg:col-span-3 space-y-3">
-            <p className="eyebrow">Edition</p>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              Interactive frontend edition with local browser persistence. Payments, route maps, and RushBot are simulated.
+            <p className="max-w-sm text-sm text-white/75 leading-relaxed">
+              Multi-vendor food culture built with bold color, real local kitchens, and zero boring templates.
             </p>
             <button
               onClick={resetDemoData}
-              className="mt-2 inline-flex items-center gap-1.5 border border-border bg-card px-3.5 py-2 text-[11px] font-semibold uppercase tracking-wider text-foreground transition-colors hover:bg-background rounded-full"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-semibold text-white hover:bg-[#9BE8C8] hover:text-[#111014] hover:border-[#9BE8C8] transition-colors"
             >
-              <RotateCcw className="size-3" /> Reset Demo State
+              <RotateCcw className="size-3.5" /> Reset Demo Data
             </button>
           </div>
+          <div className="lg:col-span-3 space-y-2.5 text-sm">
+            <p className="eyebrow text-[#C9B8FF]">Explore</p>
+            <ul className="space-y-2 text-white/80">
+              <li><Link to="/explore" className="hover:text-[#FDE067]">All Dishes</Link></li>
+              <li><Link to="/restaurants" className="hover:text-[#FDE067]">Kitchens</Link></li>
+              <li><Link to="/offers" className="hover:text-[#FDE067]">Hot Deals</Link></li>
+              <li><Link to="/community" className="hover:text-[#FDE067]">Community Feed</Link></li>
+            </ul>
+          </div>
+          <div className="lg:col-span-3 space-y-2.5 text-sm">
+            <p className="eyebrow text-[#9BE8C8]">Portals</p>
+            <ul className="space-y-2 text-white/80">
+              <li><Link to="/customer" className="hover:text-[#FF8A7A]">Customer Hub</Link></li>
+              <li><Link to="/restaurant-panel" className="hover:text-[#E4F0FF]">Kitchen Ops</Link></li>
+              <li><Link to="/delivery" className="hover:text-[#9BE8C8]">Courier HUD</Link></li>
+              <li><Link to="/orders" className="hover:text-[#FDE067]">Track Orders</Link></li>
+            </ul>
+          </div>
         </div>
-
-        <div className="mt-14 flex flex-col items-start justify-between gap-3 border-t border-border pt-6 text-[11px] uppercase tracking-[0.1em] text-muted-foreground sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} FoodRush — Editorial Gastronomy</p>
-          <p>Prices in INR (₹)</p>
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-6 text-xs text-white/50">
+          <span>© {new Date().getFullYear()} FoodRush</span>
+          <span>INR (₹) · Simulated payments, RushBot & route maps</span>
         </div>
       </div>
     </footer>
