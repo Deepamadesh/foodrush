@@ -6,7 +6,8 @@ FoodRush is a modern, responsive multi-portal food ordering and delivery ecosyst
 
 ## Live Demo
 
-- **Production (Vercel):** [https://foodrush-screenshot-studio-main.vercel.app](https://foodrush-screenshot-studio-main.vercel.app)
+- **Public Platform (Vercel):** [https://foodrush-screenshot-studio-main.vercel.app](https://foodrush-screenshot-studio-main.vercel.app)
+- **Standalone Admin Console (Vercel):** [https://foodrush-admin.vercel.app](https://foodrush-admin.vercel.app)
 - **Repository:** [https://github.com/Deepamadesh/foodrush](https://github.com/Deepamadesh/foodrush)
 
 ## Portals & Routes
@@ -30,6 +31,7 @@ foodrush/
     services/     # Typed REST API client (api.ts) & Supabase Realtime helpers (realtime.ts)
     types/        # Strict TypeScript interfaces
   backend/        # Node.js + Express + TypeScript REST API (/api/*)
+  admin/          # Standalone Super Admin web app (deployed separately on Vercel)
   supabase/       # Complete PostgreSQL migration, RLS policies, atomic RPCs, storage buckets, seed & admin SQL
   docs/           # API Documentation, Database Schema & Setup Guide
   public/         # Custom FoodRush SVG favicon & static assets
