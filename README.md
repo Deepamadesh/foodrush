@@ -8,7 +8,6 @@ FoodRush is a modern, responsive multi-portal food ordering and delivery ecosyst
 
 - **Public Platform (Vercel):** [https://foodrush-screenshot-studio-main.vercel.app](https://foodrush-screenshot-studio-main.vercel.app)
 - **Standalone Admin Console (Vercel):** [https://foodrush-admin.vercel.app](https://foodrush-admin.vercel.app)
-- **Repository:** [https://github.com/Deepamadesh/foodrush](https://github.com/Deepamadesh/foodrush)
 
 ## Portals & Routes
 
