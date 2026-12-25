@@ -1,6 +1,15 @@
 import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
+export type SavedAddress = {
+  id: string;
+  label: string;
+  address_line: string;
+  city: string;
+  pincode: string;
+  is_default: boolean;
+};
+
 export type Restaurant = Awaited<ReturnType<typeof fetchRestaurants>>[number];
 export type MenuData = Awaited<ReturnType<typeof fetchMenu>>;
 
@@ -17,11 +26,7 @@ async function fetchRestaurants() {
 async function fetchMenu(id: string) {
   const [restaurantResult, categoriesResult, itemsResult] = await Promise.all([
     supabase.from("restaurants").select("*").eq("id", id).single(),
-    supabase
-      .from("menu_categories")
-      .select("*")
-      .eq("restaurant_id", id)
-      .order("sort_order"),
+    supabase.from("menu_categories").select("*").eq("restaurant_id", id).order("sort_order"),
     supabase
       .from("menu_items")
       .select("*")
@@ -49,10 +54,19 @@ async function fetchOrder(id: string) {
   return data;
 }
 
-async function fetchOrders() {
+async function fetchOrderStatusHistory(orderId: string) {
+  const { data, error } = await supabase
+    .from("order_status_events")
+    .select("status, created_at")
+    .eq("order_id", orderId)
+    .order("created_at", { ascending: true });
+  if (error) throw error;
+  return data ?? [];
+}
+
+async function fetchOrders(userId: string | undefined) {
   const { data: session } = await supabase.auth.getSession();
-  const userId = session.session?.user.id;
-  if (!userId) return [];
+  if (!userId || session.session?.user.id !== userId) return [];
   const { data, error } = await supabase
     .from("orders")
     .select("*, order_items(*), restaurants(name)")
@@ -67,7 +81,7 @@ async function fetchRestaurantOrders() {
     .from("orders")
     .select("*, order_items(*), restaurants(name)")
     .order("created_at", { ascending: false })
-    .limit(50);
+    .limit(100);
   if (error) throw error;
   return data ?? [];
 }
@@ -77,6 +91,46 @@ async function fetchAdminOrders() {
     .from("orders")
     .select("*, order_items(*), restaurants(name)")
     .order("created_at", { ascending: false });
+  if (error) throw error;
+  return data ?? [];
+}
+
+async function fetchSavedAddresses(userId: string | undefined) {
+  const { data: session } = await supabase.auth.getSession();
+  if (!userId || session.session?.user.id !== userId) return [];
+  const { data, error } = await supabase
+    .from("saved_addresses")
+    .select("*")
+    .eq("user_id", userId)
+    .order("is_default", { ascending: false })
+    .order("created_at", { ascending: false });
+  if (error) throw error;
+  return (data ?? []) as SavedAddress[];
+}
+
+async function fetchUserRole(userId: string | undefined) {
+  if (!userId) return [];
+  const { data: session } = await supabase.auth.getSession();
+  if (!session.session?.user.id || session.session.user.id !== userId) return [];
+  const { data, error } = await supabase.from("user_roles").select("role").eq("user_id", userId);
+  if (error) throw error;
+  return (data ?? []).map((r) => r.role);
+}
+
+async function fetchAdminProfiles() {
+  const { data, error } = await supabase
+    .from("profiles")
+    .select("id, full_name, phone, created_at")
+    .order("created_at", { ascending: false });
+  if (error) throw error;
+  return data ?? [];
+}
+
+async function fetchAdminRestaurants() {
+  const { data, error } = await supabase
+    .from("restaurants")
+    .select("id, name, cuisine, is_open, rating")
+    .order("name");
   if (error) throw error;
   return data ?? [];
 }
@@ -92,16 +146,23 @@ export const restaurantMenuQuery = (id: string) =>
     queryFn: () => fetchMenu(id),
   });
 
-export const orderQuery = (id: string) =>
+export const orderQuery = (id: string, userId?: string) =>
   queryOptions({
-    queryKey: ["order", id],
+    queryKey: ["order", id, userId],
     queryFn: () => fetchOrder(id),
   });
 
-export const ordersQuery = () =>
+export const orderStatusHistoryQuery = (orderId: string, userId?: string) =>
   queryOptions({
-    queryKey: ["orders"],
-    queryFn: fetchOrders,
+    queryKey: ["order-status-history", orderId, userId],
+    queryFn: () => fetchOrderStatusHistory(orderId),
+    staleTime: 30_000,
+  });
+
+export const ordersQuery = (userId?: string) =>
+  queryOptions({
+    queryKey: ["orders", userId],
+    queryFn: () => fetchOrders(userId),
   });
 
 export const restaurantOrdersQuery = () =>
@@ -110,8 +171,48 @@ export const restaurantOrdersQuery = () =>
     queryFn: fetchRestaurantOrders,
   });
 
+export const userRolesQuery = () =>
+  queryOptions({
+    queryKey: ["user-roles"],
+    queryFn: async () => {
+      const { data: session } = await supabase.auth.getSession();
+      if (!session.session?.user.id) return [];
+      const { data } = await supabase
+        .from("user_roles")
+        .select("role")
+        .eq("user_id", session.session.user.id);
+      return (data ?? []).map((r) => r.role);
+    },
+    staleTime: 5 * 60 * 1000,
+  });
+
 export const adminOrdersQuery = () =>
   queryOptions({
     queryKey: ["admin-orders"],
     queryFn: fetchAdminOrders,
+  });
+
+export const adminProfilesQuery = () =>
+  queryOptions({
+    queryKey: ["admin-profiles"],
+    queryFn: fetchAdminProfiles,
+  });
+
+export const adminRestaurantsQuery = () =>
+  queryOptions({
+    queryKey: ["admin-restaurants"],
+    queryFn: fetchAdminRestaurants,
+  });
+
+export const savedAddressesQuery = (userId?: string) =>
+  queryOptions({
+    queryKey: ["saved-addresses", userId],
+    queryFn: () => fetchSavedAddresses(userId),
+  });
+
+export const userRoleQuery = (userId?: string) =>
+  queryOptions({
+    queryKey: ["user-role", userId],
+    queryFn: () => fetchUserRole(userId),
+    staleTime: 5 * 60 * 1000,
   });

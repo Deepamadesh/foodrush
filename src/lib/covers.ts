@@ -13,5 +13,5 @@ const covers: Record<string, string> = {
 };
 
 export function coverFor(imageKey: string): string {
-  return covers[imageKey] ?? covers.southindian;
+  return covers[imageKey] ?? covers["southindian"] ?? southIndian;
 }

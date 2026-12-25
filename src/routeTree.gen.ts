@@ -11,9 +11,19 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AdminLoginRouteImport } from './routes/admin-login'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CheckoutRouteImport } from './routes/checkout'
+import { Route as CommunityRouteImport } from './routes/community'
+import { Route as CustomerRouteImport } from './routes/customer'
+import { Route as DeliveryRouteImport } from './routes/delivery'
+import { Route as ExploreRouteImport } from './routes/explore'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as OffersRouteImport } from './routes/offers'
+import { Route as RegisterRouteImport } from './routes/register'
+import { Route as RestaurantRouteImport } from './routes/restaurant'
 import { Route as RestaurantPanelRouteImport } from './routes/restaurant-panel'
+import { Route as RestaurantsRouteImport } from './routes/restaurants'
 import { Route as OrdersIndexRouteImport } from './routes/orders.index'
 import { Route as OrdersIdRouteImport } from './routes/orders.$id'
 import { Route as RestaurantsIdRouteImport } from './routes/restaurants.$id'
@@ -28,6 +38,11 @@ const AdminRoute = AdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminLoginRoute = AdminLoginRouteImport.update({
+  id: '/admin-login',
+  path: '/admin-login',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
@@ -38,9 +53,54 @@ const CheckoutRoute = CheckoutRouteImport.update({
   path: '/checkout',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CommunityRoute = CommunityRouteImport.update({
+  id: '/community',
+  path: '/community',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CustomerRoute = CustomerRouteImport.update({
+  id: '/customer',
+  path: '/customer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DeliveryRoute = DeliveryRouteImport.update({
+  id: '/delivery',
+  path: '/delivery',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExploreRoute = ExploreRouteImport.update({
+  id: '/explore',
+  path: '/explore',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OffersRoute = OffersRouteImport.update({
+  id: '/offers',
+  path: '/offers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RestaurantRoute = RestaurantRouteImport.update({
+  id: '/restaurant',
+  path: '/restaurant',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RestaurantPanelRoute = RestaurantPanelRouteImport.update({
   id: '/restaurant-panel',
   path: '/restaurant-panel',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RestaurantsRoute = RestaurantsRouteImport.update({
+  id: '/restaurants',
+  path: '/restaurants',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OrdersIndexRoute = OrdersIndexRouteImport.update({
@@ -54,17 +114,27 @@ const OrdersIdRoute = OrdersIdRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const RestaurantsIdRoute = RestaurantsIdRouteImport.update({
-  id: '/restaurants/$id',
-  path: '/restaurants/$id',
-  getParentRoute: () => rootRouteImport,
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => RestaurantsRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/admin-login': typeof AdminLoginRoute
   '/auth': typeof AuthRoute
   '/checkout': typeof CheckoutRoute
+  '/community': typeof CommunityRoute
+  '/customer': typeof CustomerRoute
+  '/delivery': typeof DeliveryRoute
+  '/explore': typeof ExploreRoute
+  '/login': typeof LoginRoute
+  '/offers': typeof OffersRoute
+  '/register': typeof RegisterRoute
+  '/restaurant': typeof RestaurantRoute
   '/restaurant-panel': typeof RestaurantPanelRoute
+  '/restaurants': typeof RestaurantsRouteWithChildren
   '/orders/$id': typeof OrdersIdRoute
   '/restaurants/$id': typeof RestaurantsIdRoute
   '/orders/': typeof OrdersIndexRoute
@@ -72,9 +142,19 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/admin-login': typeof AdminLoginRoute
   '/auth': typeof AuthRoute
   '/checkout': typeof CheckoutRoute
+  '/community': typeof CommunityRoute
+  '/customer': typeof CustomerRoute
+  '/delivery': typeof DeliveryRoute
+  '/explore': typeof ExploreRoute
+  '/login': typeof LoginRoute
+  '/offers': typeof OffersRoute
+  '/register': typeof RegisterRoute
+  '/restaurant': typeof RestaurantRoute
   '/restaurant-panel': typeof RestaurantPanelRoute
+  '/restaurants': typeof RestaurantsRouteWithChildren
   '/orders/$id': typeof OrdersIdRoute
   '/restaurants/$id': typeof RestaurantsIdRoute
   '/orders': typeof OrdersIndexRoute
@@ -83,9 +163,19 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/admin-login': typeof AdminLoginRoute
   '/auth': typeof AuthRoute
   '/checkout': typeof CheckoutRoute
+  '/community': typeof CommunityRoute
+  '/customer': typeof CustomerRoute
+  '/delivery': typeof DeliveryRoute
+  '/explore': typeof ExploreRoute
+  '/login': typeof LoginRoute
+  '/offers': typeof OffersRoute
+  '/register': typeof RegisterRoute
+  '/restaurant': typeof RestaurantRoute
   '/restaurant-panel': typeof RestaurantPanelRoute
+  '/restaurants': typeof RestaurantsRouteWithChildren
   '/orders/$id': typeof OrdersIdRoute
   '/restaurants/$id': typeof RestaurantsIdRoute
   '/orders/': typeof OrdersIndexRoute
@@ -95,9 +185,19 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/admin'
+    | '/admin-login'
     | '/auth'
     | '/checkout'
+    | '/community'
+    | '/customer'
+    | '/delivery'
+    | '/explore'
+    | '/login'
+    | '/offers'
+    | '/register'
+    | '/restaurant'
     | '/restaurant-panel'
+    | '/restaurants'
     | '/orders/$id'
     | '/restaurants/$id'
     | '/orders/'
@@ -105,9 +205,19 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/admin'
+    | '/admin-login'
     | '/auth'
     | '/checkout'
+    | '/community'
+    | '/customer'
+    | '/delivery'
+    | '/explore'
+    | '/login'
+    | '/offers'
+    | '/register'
+    | '/restaurant'
     | '/restaurant-panel'
+    | '/restaurants'
     | '/orders/$id'
     | '/restaurants/$id'
     | '/orders'
@@ -115,9 +225,19 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/admin'
+    | '/admin-login'
     | '/auth'
     | '/checkout'
+    | '/community'
+    | '/customer'
+    | '/delivery'
+    | '/explore'
+    | '/login'
+    | '/offers'
+    | '/register'
+    | '/restaurant'
     | '/restaurant-panel'
+    | '/restaurants'
     | '/orders/$id'
     | '/restaurants/$id'
     | '/orders/'
@@ -126,11 +246,20 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
+  AdminLoginRoute: typeof AdminLoginRoute
   AuthRoute: typeof AuthRoute
   CheckoutRoute: typeof CheckoutRoute
+  CommunityRoute: typeof CommunityRoute
+  CustomerRoute: typeof CustomerRoute
+  DeliveryRoute: typeof DeliveryRoute
+  ExploreRoute: typeof ExploreRoute
+  LoginRoute: typeof LoginRoute
+  OffersRoute: typeof OffersRoute
+  RegisterRoute: typeof RegisterRoute
+  RestaurantRoute: typeof RestaurantRoute
   RestaurantPanelRoute: typeof RestaurantPanelRoute
+  RestaurantsRoute: typeof RestaurantsRouteWithChildren
   OrdersIdRoute: typeof OrdersIdRoute
-  RestaurantsIdRoute: typeof RestaurantsIdRoute
   OrdersIndexRoute: typeof OrdersIndexRoute
 }
 
@@ -150,6 +279,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin-login': {
+      id: '/admin-login'
+      path: '/admin-login'
+      fullPath: '/admin-login'
+      preLoaderRoute: typeof AdminLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/auth': {
       id: '/auth'
       path: '/auth'
@@ -164,11 +300,74 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CheckoutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/community': {
+      id: '/community'
+      path: '/community'
+      fullPath: '/community'
+      preLoaderRoute: typeof CommunityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/customer': {
+      id: '/customer'
+      path: '/customer'
+      fullPath: '/customer'
+      preLoaderRoute: typeof CustomerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/delivery': {
+      id: '/delivery'
+      path: '/delivery'
+      fullPath: '/delivery'
+      preLoaderRoute: typeof DeliveryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/explore': {
+      id: '/explore'
+      path: '/explore'
+      fullPath: '/explore'
+      preLoaderRoute: typeof ExploreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/offers': {
+      id: '/offers'
+      path: '/offers'
+      fullPath: '/offers'
+      preLoaderRoute: typeof OffersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/restaurant': {
+      id: '/restaurant'
+      path: '/restaurant'
+      fullPath: '/restaurant'
+      preLoaderRoute: typeof RestaurantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/restaurant-panel': {
       id: '/restaurant-panel'
       path: '/restaurant-panel'
       fullPath: '/restaurant-panel'
       preLoaderRoute: typeof RestaurantPanelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/restaurants': {
+      id: '/restaurants'
+      path: '/restaurants'
+      fullPath: '/restaurants'
+      preLoaderRoute: typeof RestaurantsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/orders/': {
@@ -187,22 +386,43 @@ declare module '@tanstack/react-router' {
     }
     '/restaurants/$id': {
       id: '/restaurants/$id'
-      path: '/restaurants/$id'
+      path: '/$id'
       fullPath: '/restaurants/$id'
       preLoaderRoute: typeof RestaurantsIdRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof RestaurantsRoute
     }
   }
 }
 
+interface RestaurantsRouteChildren {
+  RestaurantsIdRoute: typeof RestaurantsIdRoute
+}
+
+const RestaurantsRouteChildren: RestaurantsRouteChildren = {
+  RestaurantsIdRoute: RestaurantsIdRoute,
+}
+
+const RestaurantsRouteWithChildren = RestaurantsRoute._addFileChildren(
+  RestaurantsRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
+  AdminLoginRoute: AdminLoginRoute,
   AuthRoute: AuthRoute,
   CheckoutRoute: CheckoutRoute,
+  CommunityRoute: CommunityRoute,
+  CustomerRoute: CustomerRoute,
+  DeliveryRoute: DeliveryRoute,
+  ExploreRoute: ExploreRoute,
+  LoginRoute: LoginRoute,
+  OffersRoute: OffersRoute,
+  RegisterRoute: RegisterRoute,
+  RestaurantRoute: RestaurantRoute,
   RestaurantPanelRoute: RestaurantPanelRoute,
+  RestaurantsRoute: RestaurantsRouteWithChildren,
   OrdersIdRoute: OrdersIdRoute,
-  RestaurantsIdRoute: RestaurantsIdRoute,
   OrdersIndexRoute: OrdersIndexRoute,
 }
 export const routeTree = rootRouteImport

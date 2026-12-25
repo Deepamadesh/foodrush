@@ -1,11 +1,4 @@
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from "react";
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 
 export type CartItem = {
   itemId: string;
@@ -74,9 +67,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       }
       const existing = prev.find((i) => i.itemId === item.itemId);
       if (existing) {
-        return prev.map((i) =>
-          i.itemId === item.itemId ? { ...i, qty: i.qty + 1 } : i,
-        );
+        return prev.map((i) => (i.itemId === item.itemId ? { ...i, qty: i.qty + 1 } : i));
       }
       return [...prev, { ...item, qty: 1 }];
     });
@@ -104,8 +95,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
     const count = items.reduce((sum, i) => sum + i.qty, 0);
     const subtotal = items.reduce((sum, i) => sum + i.qty * i.price, 0);
     return { items, restaurantId, count, subtotal, add, updateQty, clear };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [items, restaurantId, hydrated]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [items, restaurantId]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

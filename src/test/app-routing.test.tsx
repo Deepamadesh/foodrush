@@ -48,4 +48,9 @@ describe("App routing", () => {
     const matches = makeRouter().matchRoutes("/admin");
     expect(matches.at(-1)?.routeId).toBe("/admin");
   });
+
+  it("matches /customer to the customer portal", () => {
+    const matches = makeRouter().matchRoutes("/customer");
+    expect(matches.at(-1)?.routeId).toBe("/customer");
+  });
 });

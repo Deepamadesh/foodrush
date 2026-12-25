@@ -8,6 +8,34 @@
       "when": 1793197492447,
       "tag": "0000_foodrush_init",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1793197492448,
+      "tag": "0001_orders",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1793197492449,
+      "tag": "0002_favorites_addresses_notifications",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1793197492450,
+      "tag": "0003_stripe_payments",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1793197492451,
+      "tag": "0004_secure_checkout_and_restaurant_orders",
+      "breakpoints": true
     }
   ]
 }

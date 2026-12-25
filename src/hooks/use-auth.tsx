@@ -1,10 +1,4 @@
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useState,
-  type ReactNode,
-} from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import type { User } from "@supabase/supabase-js";
 
@@ -38,11 +32,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setLoading(false);
     });
 
-    const { data: subscription } = supabase.auth.onAuthStateChange(
-      (_event, session) => {
-        setUser(session?.user ?? null);
-      },
-    );
+    const { data: subscription } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user ?? null);
+    });
 
     return () => subscription.subscription.unsubscribe();
   }, []);
@@ -57,7 +49,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .select("full_name, phone")
       .eq("id", user.id)
       .single()
-      .then(({ data }) => setProfile(data ?? null));
+      .then(({ data, error }) => {
+        if (!error) setProfile(data ?? null);
+      });
   }, [user]);
 
   const signOut = async () => {

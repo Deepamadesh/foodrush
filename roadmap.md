@@ -1,7 +1,7 @@
 # FoodRush — Roadmap (deadline Nov 2, 11:59 PM IST)
 
-Source: user's "FoodRush — Project Flow" (pasted). Built in Lovable with Lovable Cloud
-(the assignment's Express/MongoDB stack is mapped to Lovable's built-in backend).
+Source: user's "FoodRush — Project Flow". Frontend-first multi-portal ecosystem
+with LocalStorage persistence and realistic mock data.
 
 - [x] Phase 1 (Oct 28): Project setup, auth (signup/login, roles), database schema, seed data
 - [ ] Phase 2 (Oct 29): Restaurant browsing, search, cuisine filters, rating sort, menus, cart, order creation

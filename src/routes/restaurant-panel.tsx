@@ -1,194 +1,555 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { useSuspenseQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { toast } from "sonner";
-import { ChefHat, Clock } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
-import { restaurantOrdersQuery } from "@/lib/queries";
-import { useAuth } from "@/hooks/use-auth";
+import { useMemo, useState } from "react";
+import { createFileRoute } from "@tanstack/react-router";
+import {
+  AlertTriangle,
+  BarChart3,
+  Boxes,
+  ChefHat,
+  ClipboardList,
+  LayoutDashboard,
+  MessageSquare,
+  Plus,
+  Settings,
+  Star,
+  Tag,
+  Trash2,
+  Users,
+  UtensilsCrossed,
+} from "lucide-react";
+import {
+  Area,
+  AreaChart,
+  Bar,
+  BarChart,
+  CartesianGrid,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
+import { Switch } from "@/components/ui/switch";
+import { useFoodRush } from "@/context/foodrush-store";
+import { OrderStatusBadge, VegBadge } from "@/components/common/status-badge";
+import { SALES_SERIES } from "@/data/mock-data";
 
 export const Route = createFileRoute("/restaurant-panel")({
-  loader: ({ context }) =>
-    context.queryClient.ensureQueryData(restaurantOrdersQuery()),
   component: RestaurantPanelPage,
-  head: () => ({ meta: [{ title: "Restaurant Panel — FoodRush" }] }),
 });
 
-const NEXT_STATUS: Record<string, string> = {
-  placed: "accepted",
-  accepted: "preparing",
-  preparing: "out_for_delivery",
-  out_for_delivery: "delivered",
-};
+type RestTab = "overview" | "orders" | "menu" | "inventory" | "analytics" | "coupons" | "reviews" | "settings";
 
-const STATUS_LABEL: Record<string, string> = {
-  placed: "Accept",
-  accepted: "Start Preparing",
-  preparing: "Out for Delivery",
-  out_for_delivery: "Mark Delivered",
-};
+const TABS: { id: RestTab; label: string; icon: typeof LayoutDashboard }[] = [
+  { id: "overview", label: "Dashboard", icon: LayoutDashboard },
+  { id: "orders", label: "Orders", icon: ClipboardList },
+  { id: "menu", label: "Menu", icon: UtensilsCrossed },
+  { id: "inventory", label: "Inventory", icon: Boxes },
+  { id: "analytics", label: "Analytics", icon: BarChart3 },
+  { id: "coupons", label: "Offers", icon: Tag },
+  { id: "reviews", label: "Reviews", icon: MessageSquare },
+  { id: "settings", label: "Settings & Staff", icon: Settings },
+];
 
 function RestaurantPanelPage() {
-  const { user } = useAuth();
-  const { data: orders } = useSuspenseQuery(restaurantOrdersQuery());
-  const qc = useQueryClient();
+  const {
+    state,
+    activeRestaurant,
+    updateOrderStatus,
+    addMenuItem,
+    updateMenuItem,
+    deleteMenuItem,
+    updateRestaurantSettings,
+    restockInventory,
+    addCoupon,
+    toggleCoupon,
+    deleteCoupon,
+    replyToReview,
+    addStaffMember,
+    toggleStaffStatus,
+  } = useFoodRush();
 
-  const updateStatus = useMutation({
-    mutationFn: async ({ orderId, status }: { orderId: string; status: string }) => {
-      const { error } = await supabase
-        .from("orders")
-        .update({ status, updated_at: new Date().toISOString() })
-        .eq("id", orderId);
-      if (error) throw error;
-    },
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ["restaurant-orders"] });
-      toast.success("Order status updated");
-    },
-    onError: () => toast.error("Failed to update status"),
-  });
+  const [tab, setTab] = useState<RestTab>("overview");
+  const [orderFilter, setOrderFilter] = useState<string>("all");
 
-  if (!user) {
-    return (
-      <div className="flex min-h-[50vh] flex-col items-center justify-center gap-4 px-4 text-center">
-        <p className="text-muted-foreground">Sign in to access the restaurant panel.</p>
-        <Button asChild><Link to="/auth">Sign in</Link></Button>
-      </div>
-    );
-  }
+  // Menu form
+  const [newName, setNewName] = useState("");
+  const [newPrice, setNewPrice] = useState("249");
+  const [newCat, setNewCat] = useState("Biryani");
+  const [newDesc, setNewDesc] = useState("");
+  const [newPrep, setNewPrep] = useState("18");
+  const [newVeg, setNewVeg] = useState(true);
+  const [newImage, setNewImage] = useState(activeRestaurant.bannerImage);
 
-  const activeOrders = orders.filter((o) =>
-    ["placed", "accepted", "preparing", "out_for_delivery"].includes(o.status),
+  // Coupon form
+  const [cpCode, setCpCode] = useState("");
+  const [cpTitle, setCpTitle] = useState("");
+  const [cpVal, setCpVal] = useState("20");
+
+  // Reply state
+  const [replyDrafts, setReplyDrafts] = useState<Record<string, string>>({});
+
+  // Staff form
+  const [staffName, setStaffName] = useState("");
+  const [staffRole, setStaffRole] = useState("Line Chef");
+
+  // Settings form
+  const [hours, setHours] = useState(activeRestaurant.openingHours);
+  const [radius, setRadius] = useState(String(activeRestaurant.deliveryRadiusKm));
+  const [minOrder, setMinOrder] = useState(String(activeRestaurant.minOrder));
+
+  const restOrders = useMemo(
+    () => state.orders.filter((o) => o.restaurantId === activeRestaurant.id),
+    [state.orders, activeRestaurant.id],
   );
-  const completedOrders = orders.filter((o) =>
-    ["delivered", "cancelled"].includes(o.status),
-  );
+  const filteredOrders = restOrders.filter((o) => orderFilter === "all" || o.status === orderFilter);
+  const menuItems = state.menuItems.filter((m) => m.restaurantId === activeRestaurant.id);
+  const invItems = state.inventory.filter((i) => i.restaurantId === activeRestaurant.id);
+  const lowStock = invItems.filter((i) => i.stockQty <= i.reorderLevel);
+  const restReviews = state.reviews.filter((r) => r.restaurantId === activeRestaurant.id);
+  const staffList = state.staff.filter((s) => s.restaurantId === activeRestaurant.id);
+  const restCoupons = state.coupons.filter((c) => !c.restaurantId || c.restaurantId === activeRestaurant.id);
 
-  return (
-    <div className="mx-auto max-w-4xl px-4 pb-16">
-      <div className="mt-6 flex items-center gap-3">
-        <ChefHat className="size-7 text-primary" />
-        <h1 className="font-display text-4xl text-navy-deep">RESTAURANT PANEL</h1>
-      </div>
+  const pendingOrders = restOrders.filter((o) => ["placed", "confirmed", "preparing"].includes(o.status)).length;
+  const completedOrders = restOrders.filter((o) => o.status === "delivered").length;
+  const todayRevenue = restOrders.filter((o) => o.status !== "rejected" && o.status !== "cancelled").reduce((s, o) => s + o.total, 0);
 
-      {/* Active orders */}
-      <section className="mt-6">
-        <h2 className="mb-3 font-semibold text-foreground">
-          Active orders ({activeOrders.length})
-        </h2>
-        {activeOrders.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-border p-8 text-center text-muted-foreground">
-            No active orders right now.
-          </div>
-        ) : (
-          <div className="grid gap-4 sm:grid-cols-2">
-            {activeOrders.map((order) => (
-              <OrderCard
-                key={order.id}
-                order={order}
-                onAdvance={() =>
-                  updateStatus.mutate({
-                    orderId: order.id,
-                    status: NEXT_STATUS[order.status],
-                  })
-                }
-                actionLabel={STATUS_LABEL[order.status]}
-                isPending={updateStatus.isPending}
-              />
-            ))}
-          </div>
-        )}
-      </section>
-
-      {/* Completed orders */}
-      {completedOrders.length > 0 && (
-        <section className="mt-8">
-          <h2 className="mb-3 font-semibold text-foreground">
-            Completed ({completedOrders.length})
-          </h2>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {completedOrders.map((order) => (
-              <OrderCard key={order.id} order={order} />
-            ))}
-          </div>
-        </section>
-      )}
-    </div>
-  );
-}
-
-function OrderCard({
-  order,
-  onAdvance,
-  actionLabel,
-  isPending,
-}: {
-  order: {
-    id: string;
-    status: string;
-    total: number;
-    created_at: string;
-    delivery_address: string;
-    order_items?: { name: string; qty: number }[];
+  const handleImageFile = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === "string") setNewImage(reader.result);
+    };
+    reader.readAsDataURL(file);
   };
-  onAdvance?: () => void;
-  actionLabel?: string;
-  isPending?: boolean;
-}) {
-  const isActive = !!onAdvance;
+
+  const handleAddMenu = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newName.trim()) return;
+    addMenuItem({
+      restaurantId: activeRestaurant.id,
+      name: newName.trim(),
+      description: newDesc.trim() || "Freshly prepared kitchen specialty.",
+      category: newCat,
+      price: Number(newPrice) || 199,
+      prepMinutes: Number(newPrep) || 15,
+      isVeg: newVeg,
+      isAvailable: true,
+      isEcoFriendly: activeRestaurant.isEcoCertified,
+      portionSize: "1 serving",
+      calories: 420,
+      image: newImage,
+      customizations: [],
+    });
+    setNewName("");
+    setNewDesc("");
+  };
 
   return (
-    <div
-      className={`rounded-2xl border bg-card p-4 shadow-sm ${
-        isActive ? "border-primary/30" : "border-border"
-      }`}
-    >
-      <div className="flex items-start justify-between">
-        <p className="text-xs font-mono text-muted-foreground">
-          #{order.id.slice(0, 8).toUpperCase()}
-        </p>
-        <Badge
-          variant={isActive ? "default" : "secondary"}
-          className="capitalize text-xs"
-        >
-          {order.status.replace(/_/g, " ")}
-        </Badge>
-      </div>
-
-      <ul className="mt-3 space-y-0.5 text-sm">
-        {(order.order_items ?? []).map((item, i) => (
-          <li key={i} className="flex justify-between text-muted-foreground">
-            <span>{item.name}</span>
-            <span>×{item.qty}</span>
-          </li>
-        ))}
-      </ul>
-
-      <div className="mt-3 flex items-center justify-between border-t border-border pt-3">
-        <div className="text-xs text-muted-foreground flex items-center gap-1">
-          <Clock className="size-3.5" />
-          {new Date(order.created_at).toLocaleTimeString("en-IN", {
-            hour: "2-digit",
-            minute: "2-digit",
-          })}
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-6">
+      {/* Header */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-2xl border border-border bg-card p-5 shadow-sm">
+        <div className="flex items-center gap-3.5">
+          <div className="flex size-12 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-600">
+            <ChefHat className="size-6" />
+          </div>
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-wider text-primary">Restaurant Owner Portal</p>
+            <h1 className="text-2xl font-extrabold tracking-tight">{activeRestaurant.name}</h1>
+            <p className="text-xs text-muted-foreground">{activeRestaurant.address} · Owner: {activeRestaurant.ownerName}</p>
+          </div>
         </div>
-        <span className="font-semibold text-sm">₹{order.total}</span>
+        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 rounded-full border border-border px-3.5 py-1.5 text-xs font-semibold">
+            <span className={`size-2 rounded-full ${activeRestaurant.isOpen ? "bg-emerald-500" : "bg-red-500"}`} />
+            {activeRestaurant.isOpen ? "Accepting Orders" : "Paused"}
+            <Switch
+              checked={activeRestaurant.isOpen}
+              onCheckedChange={(v) => updateRestaurantSettings(activeRestaurant.id, { isOpen: v })}
+            />
+          </div>
+        </div>
       </div>
 
-      <p className="mt-1 text-xs text-muted-foreground truncate">
-        📍 {order.delivery_address}
-      </p>
+      {/* Tabs */}
+      <div className="flex gap-1.5 overflow-x-auto scrollbar-hide border-b border-border pb-3">
+        {TABS.map((t) => {
+          const Icon = t.icon;
+          return (
+            <button
+              key={t.id}
+              onClick={() => setTab(t.id)}
+              className={`flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition-colors ${
+                tab === t.id ? "bg-primary text-white shadow-sm" : "bg-card border border-border hover:bg-muted"
+              }`}
+            >
+              <Icon className="size-3.5" />
+              {t.label}
+              {t.id === "inventory" && lowStock.length > 0 && (
+                <span className="rounded-full bg-red-500 px-1.5 text-[10px] text-white">{lowStock.length}</span>
+              )}
+            </button>
+          );
+        })}
+      </div>
 
-      {onAdvance && actionLabel && (
-        <Button
-          size="sm"
-          className="mt-3 w-full"
-          onClick={onAdvance}
-          disabled={isPending}
-        >
-          {actionLabel}
-        </Button>
+      {/* OVERVIEW */}
+      {tab === "overview" && (
+        <div className="space-y-6">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="rounded-2xl border border-border bg-card p-5"><p className="text-xs text-muted-foreground">Total Orders</p><p className="mt-1 text-3xl font-extrabold">{activeRestaurant.totalOrders}</p></div>
+            <div className="rounded-2xl border border-border bg-card p-5"><p className="text-xs text-muted-foreground">Active Order Value</p><p className="mt-1 text-3xl font-extrabold text-primary">₹{todayRevenue.toLocaleString("en-IN")}</p></div>
+            <div className="rounded-2xl border border-border bg-card p-5"><p className="text-xs text-muted-foreground">Monthly Revenue</p><p className="mt-1 text-3xl font-extrabold">₹{(activeRestaurant.monthlyRevenue / 100000).toFixed(1)}L</p></div>
+            <div className="rounded-2xl border border-border bg-card p-5"><p className="text-xs text-muted-foreground">Pending / Completed</p><p className="mt-1 text-3xl font-extrabold">{pendingOrders} <span className="text-base text-muted-foreground">/ {completedOrders}</span></p></div>
+          </div>
+
+          <div className="grid gap-5 lg:grid-cols-12">
+            <div className="lg:col-span-8 rounded-2xl border border-border bg-card p-5">
+              <h2 className="text-base font-bold mb-4">Weekly Revenue Trend</h2>
+              <div className="h-64">
+                <ResponsiveContainer width="100%" height="100%">
+                  <AreaChart data={SALES_SERIES}>
+                    <defs>
+                      <linearGradient id="restRev" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor="#ea580c" stopOpacity={0.3} />
+                        <stop offset="95%" stopColor="#ea580c" stopOpacity={0} />
+                      </linearGradient>
+                    </defs>
+                    <CartesianGrid strokeDasharray="3 3" strokeOpacity={0.25} />
+                    <XAxis dataKey="day" fontSize={12} />
+                    <YAxis fontSize={12} />
+                    <Tooltip formatter={(v: number) => `₹${v.toLocaleString("en-IN")}`} />
+                    <Area type="monotone" dataKey="revenue" stroke="#ea580c" strokeWidth={2.5} fill="url(#restRev)" />
+                  </AreaChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+            <div className="lg:col-span-4 rounded-2xl border border-border bg-card p-5 space-y-4">
+              <h2 className="text-base font-bold">Kitchen Snapshot</h2>
+              <div className="rounded-xl bg-amber-50 p-3.5 dark:bg-amber-950/30">
+                <p className="text-[11px] font-bold uppercase text-amber-700">Average Rating</p>
+                <p className="mt-1 flex items-center gap-1.5 text-2xl font-extrabold"><Star className="size-5 fill-amber-400 text-amber-400" /> {activeRestaurant.rating}</p>
+              </div>
+              <div className="rounded-xl bg-muted/60 p-3.5">
+                <p className="text-[11px] font-bold uppercase text-muted-foreground">Best-Selling Dish</p>
+                <p className="mt-1 text-sm font-bold">{menuItems[0]?.name ?? "Signature Biryani"}</p>
+              </div>
+              {lowStock.length > 0 && (
+                <div className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-xs text-red-700 dark:bg-red-950/40 dark:border-red-900 dark:text-red-300">
+                  <AlertTriangle className="size-4 shrink-0 mt-0.5" />
+                  <span>{lowStock.length} inventory item(s) running low. Check the Inventory tab.</span>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ORDERS */}
+      {tab === "orders" && (
+        <div className="space-y-4">
+          <div className="flex flex-wrap gap-2">
+            {["all", "placed", "confirmed", "preparing", "ready", "delivered", "rejected"].map((st) => (
+              <button
+                key={st}
+                onClick={() => setOrderFilter(st)}
+                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold capitalize ${
+                  orderFilter === st ? "bg-primary text-white" : "border border-border bg-card"
+                }`}
+              >
+                {st}
+              </button>
+            ))}
+          </div>
+          <div className="space-y-3">
+            {filteredOrders.map((order) => (
+              <div key={order.id} className="rounded-2xl border border-border bg-card p-4 shadow-sm">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono text-sm font-bold">{order.id}</span>
+                      <OrderStatusBadge status={order.status} />
+                    </div>
+                    <p className="mt-1 text-sm font-semibold">{order.customerName} · <span className="text-xs font-normal text-muted-foreground">{order.customerPhone}</span></p>
+                    <p className="mt-1 text-xs text-muted-foreground">{order.items.map((i) => `${i.name} ×${i.quantity}`).join(", ")}</p>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-base font-extrabold">₹{order.total}</p>
+                    <p className="text-[11px] uppercase text-muted-foreground">{order.paymentMethod}</p>
+                  </div>
+                </div>
+                <div className="mt-3 flex flex-wrap gap-2 border-t border-border pt-3">
+                  {order.status === "placed" && (
+                    <>
+                      <Button size="sm" onClick={() => updateOrderStatus(order.id, "confirmed")}>Accept Order</Button>
+                      <Button size="sm" variant="destructive" onClick={() => updateOrderStatus(order.id, "rejected")}>Reject</Button>
+                    </>
+                  )}
+                  {order.status === "confirmed" && (
+                    <Button size="sm" onClick={() => updateOrderStatus(order.id, "preparing")}>Start Preparing</Button>
+                  )}
+                  {order.status === "preparing" && (
+                    <Button size="sm" onClick={() => updateOrderStatus(order.id, "ready")}>Mark Ready for Pickup</Button>
+                  )}
+                  {order.status === "ready" && (
+                    <Button size="sm" variant="outline" onClick={() => updateOrderStatus(order.id, "delivered")}>Mark Completed</Button>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* MENU MANAGEMENT */}
+      {tab === "menu" && (
+        <div className="grid gap-6 lg:grid-cols-12">
+          <form onSubmit={handleAddMenu} className="lg:col-span-4 rounded-2xl border border-border bg-card p-5 space-y-3 h-fit">
+            <h2 className="text-base font-bold flex items-center gap-1.5"><Plus className="size-4 text-primary" /> Add Food Item</h2>
+            <Input value={newName} onChange={(e) => setNewName(e.target.value)} placeholder="Dish name" required />
+            <div className="grid grid-cols-2 gap-2">
+              <Input type="number" value={newPrice} onChange={(e) => setNewPrice(e.target.value)} placeholder="Price ₹" required />
+              <Input type="number" value={newPrep} onChange={(e) => setNewPrep(e.target.value)} placeholder="Prep min" required />
+            </div>
+            <Input value={newCat} onChange={(e) => setNewCat(e.target.value)} placeholder="Category (e.g. Biryani)" />
+            <textarea value={newDesc} onChange={(e) => setNewDesc(e.target.value)} placeholder="Short description" rows={2} className="w-full rounded-xl border border-input bg-background p-2.5 text-xs" />
+            <div className="flex items-center justify-between text-xs">
+              <span>Vegetarian dish</span>
+              <Switch checked={newVeg} onCheckedChange={setNewVeg} />
+            </div>
+            <div className="space-y-1.5">
+              <label className="text-[11px] font-semibold text-muted-foreground">Upload Image Preview (Frontend)</label>
+              <input type="file" accept="image/*" onChange={handleImageFile} className="w-full text-[11px]" />
+              <img src={newImage} alt="Preview" className="h-24 w-full rounded-xl object-cover" />
+            </div>
+            <Button type="submit" className="w-full">Add to Menu</Button>
+          </form>
+
+          <div className="lg:col-span-8 space-y-3">
+            {menuItems.map((m) => (
+              <div key={m.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-card p-3.5">
+                <div className="flex items-center gap-3 min-w-0">
+                  <img src={m.image} alt={m.name} className="size-16 rounded-xl object-cover shrink-0" />
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-1.5">
+                      <VegBadge isVeg={m.isVeg} />
+                      <p className="truncate text-sm font-bold">{m.name}</p>
+                    </div>
+                    <p className="text-xs text-muted-foreground">{m.category} · ₹{m.price} · {m.prepMinutes} min</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-1.5 text-xs">
+                    <span className="text-muted-foreground">{m.isAvailable ? "In Stock" : "Off"}</span>
+                    <Switch checked={m.isAvailable} onCheckedChange={(v) => updateMenuItem(m.id, { isAvailable: v })} />
+                  </div>
+                  <Button size="icon" variant="ghost" className="text-destructive" onClick={() => deleteMenuItem(m.id)}>
+                    <Trash2 className="size-4" />
+                  </Button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* INVENTORY */}
+      {tab === "inventory" && (
+        <div className="rounded-2xl border border-border bg-card overflow-x-auto">
+          <table className="w-full text-left text-sm">
+            <thead className="border-b border-border bg-muted/40 text-xs uppercase text-muted-foreground">
+              <tr>
+                <th className="p-4">Ingredient / Supply</th>
+                <th className="p-4">Category</th>
+                <th className="p-4">Stock Level</th>
+                <th className="p-4">Status</th>
+                <th className="p-4 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border text-xs">
+              {invItems.map((item) => {
+                const isLow = item.stockQty <= item.reorderLevel;
+                return (
+                  <tr key={item.id}>
+                    <td className="p-4 font-semibold">{item.name}</td>
+                    <td className="p-4 text-muted-foreground">{item.category}</td>
+                    <td className="p-4 font-bold">{item.stockQty} {item.unit}</td>
+                    <td className="p-4">
+                      <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${isLow ? "bg-red-100 text-red-700" : "bg-emerald-100 text-emerald-700"}`}>
+                        {isLow ? "Low Stock" : "Healthy"}
+                      </span>
+                    </td>
+                    <td className="p-4 text-right">
+                      <Button size="sm" variant="outline" className="h-7 text-xs" onClick={() => restockInventory(item.id, 10)}>
+                        + Restock 10 {item.unit}
+                      </Button>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {/* ANALYTICS */}
+      {tab === "analytics" && (
+        <div className="grid gap-5 lg:grid-cols-2">
+          <div className="rounded-2xl border border-border bg-card p-5">
+            <h2 className="text-base font-bold mb-4">Daily Orders vs Cancellations</h2>
+            <div className="h-64">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={SALES_SERIES}>
+                  <CartesianGrid strokeDasharray="3 3" strokeOpacity={0.25} />
+                  <XAxis dataKey="day" fontSize={12} />
+                  <YAxis fontSize={12} />
+                  <Tooltip />
+                  <Bar dataKey="orders" fill="#ea580c" radius={[6, 6, 0, 0]} name="Orders" />
+                  <Bar dataKey="cancelled" fill="#ef4444" radius={[6, 6, 0, 0]} name="Cancelled" />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+          <div className="rounded-2xl border border-border bg-card p-5">
+            <h2 className="text-base font-bold mb-4">Popular Dishes Revenue Share</h2>
+            <div className="space-y-3">
+              {menuItems.slice(0, 5).map((m, i) => (
+                <div key={m.id} className="space-y-1">
+                  <div className="flex justify-between text-xs font-semibold">
+                    <span>{m.name}</span>
+                    <span>{m.reviewsCount} orders</span>
+                  </div>
+                  <div className="h-2 rounded-full bg-muted overflow-hidden">
+                    <div className="h-full rounded-full bg-primary" style={{ width: `${Math.max(25, 92 - i * 15)}%` }} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* COUPONS */}
+      {tab === "coupons" && (
+        <div className="grid gap-6 lg:grid-cols-12">
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (!cpCode.trim()) return;
+              addCoupon({
+                code: cpCode.toUpperCase(),
+                title: cpTitle || `${cpVal}% Restaurant Offer`,
+                description: `Save ${cpVal}% at ${activeRestaurant.name}.`,
+                discountType: "percent",
+                discountValue: Number(cpVal) || 15,
+                minOrder: 249,
+                maxDiscount: 120,
+                validUntil: "2027-06-30",
+                scope: "restaurant",
+                restaurantId: activeRestaurant.id,
+                restaurantName: activeRestaurant.name,
+                isActive: true,
+              });
+              setCpCode("");
+              setCpTitle("");
+            }}
+            className="lg:col-span-4 rounded-2xl border border-border bg-card p-5 space-y-3 h-fit"
+          >
+            <h2 className="text-base font-bold">Create Restaurant Coupon</h2>
+            <Input value={cpCode} onChange={(e) => setCpCode(e.target.value)} placeholder="Code (e.g. DUM20)" className="uppercase" required />
+            <Input value={cpTitle} onChange={(e) => setCpTitle(e.target.value)} placeholder="Offer title" />
+            <Input type="number" value={cpVal} onChange={(e) => setCpVal(e.target.value)} placeholder="Discount %" />
+            <Button type="submit" className="w-full">Launch Coupon</Button>
+          </form>
+          <div className="lg:col-span-8 space-y-3">
+            {restCoupons.map((c) => (
+              <div key={c.id} className="flex items-center justify-between rounded-2xl border border-border bg-card p-4">
+                <div>
+                  <span className="font-mono text-sm font-bold text-primary">{c.code}</span>
+                  <p className="text-xs font-semibold mt-0.5">{c.title}</p>
+                  <p className="text-[11px] text-muted-foreground">{c.usageCount} uses · Valid till {c.validUntil}</p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Switch checked={c.isActive} onCheckedChange={() => toggleCoupon(c.id)} />
+                  <Button size="icon" variant="ghost" className="text-destructive" onClick={() => deleteCoupon(c.id)}>
+                    <Trash2 className="size-4" />
+                  </Button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* REVIEWS */}
+      {tab === "reviews" && (
+        <div className="space-y-4">
+          {restReviews.map((rev) => (
+            <div key={rev.id} className="rounded-2xl border border-border bg-card p-5 space-y-3">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm font-bold">{rev.customerName}</p>
+                  <p className="text-xs text-muted-foreground">{rev.dishName} · {rev.createdAt}</p>
+                </div>
+                <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-bold text-amber-700">★ {rev.rating}</span>
+              </div>
+              <p className="text-sm">{rev.comment}</p>
+              {rev.reply ? (
+                <div className="rounded-xl bg-muted/60 p-3 text-xs"><span className="font-bold text-primary">Your Reply:</span> {rev.reply}</div>
+              ) : (
+                <div className="flex gap-2">
+                  <Input
+                    value={replyDrafts[rev.id] ?? ""}
+                    onChange={(e) => setReplyDrafts((p) => ({ ...p, [rev.id]: e.target.value }))}
+                    placeholder="Write a reply to the customer…"
+                    className="text-xs"
+                  />
+                  <Button size="sm" onClick={() => { if (replyDrafts[rev.id]) replyToReview(rev.id, replyDrafts[rev.id]!); }}>Reply</Button>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* SETTINGS & STAFF */}
+      {tab === "settings" && (
+        <div className="grid gap-6 md:grid-cols-2">
+          <div className="rounded-2xl border border-border bg-card p-5 space-y-3">
+            <h2 className="text-base font-bold">Business Settings</h2>
+            <div><label className="text-xs font-semibold">Opening Hours</label><Input value={hours} onChange={(e) => setHours(e.target.value)} /></div>
+            <div className="grid grid-cols-2 gap-3">
+              <div><label className="text-xs font-semibold">Delivery Radius (km)</label><Input value={radius} onChange={(e) => setRadius(e.target.value)} /></div>
+              <div><label className="text-xs font-semibold">Min Order (₹)</label><Input value={minOrder} onChange={(e) => setMinOrder(e.target.value)} /></div>
+            </div>
+            <Button onClick={() => updateRestaurantSettings(activeRestaurant.id, { openingHours: hours, deliveryRadiusKm: Number(radius), minOrder: Number(minOrder) })}>
+              Save Settings
+            </Button>
+          </div>
+
+          <div className="rounded-2xl border border-border bg-card p-5 space-y-3">
+            <h2 className="text-base font-bold flex items-center gap-1.5"><Users className="size-4 text-primary" /> Staff Management</h2>
+            <div className="space-y-2">
+              {staffList.map((st) => (
+                <div key={st.id} className="flex items-center justify-between rounded-xl border border-border p-3 text-xs">
+                  <div><p className="font-bold">{st.name}</p><p className="text-muted-foreground">{st.role} · {st.shift}</p></div>
+                  <button
+                    onClick={() => toggleStaffStatus(st.id)}
+                    className={`rounded-full px-2.5 py-0.5 font-bold ${st.status === "active" ? "bg-emerald-100 text-emerald-700" : "bg-muted text-muted-foreground"}`}
+                  >
+                    {st.status === "active" ? "Active" : "Off Duty"}
+                  </button>
+                </div>
+              ))}
+            </div>
+            <div className="flex gap-2 pt-2">
+              <Input value={staffName} onChange={(e) => setStaffName(e.target.value)} placeholder="Staff name" className="text-xs" />
+              <Input value={staffRole} onChange={(e) => setStaffRole(e.target.value)} placeholder="Role" className="w-28 text-xs" />
+              <Button size="sm" onClick={() => { if (!staffName.trim()) return; addStaffMember({ restaurantId: activeRestaurant.id, name: staffName, role: staffRole, shift: "Morning", phone: "+91 98000 11223", status: "active" }); setStaffName(""); }}>Add</Button>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );
