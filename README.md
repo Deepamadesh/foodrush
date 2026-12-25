@@ -1,66 +1,47 @@
 # FoodRush
 
-FoodRush is a responsive food-delivery application built with TanStack Start,
-React, Supabase Auth/Postgres, and Stripe Checkout in test mode.
+**Cravings Delivered. Happiness Unlocked.**
 
-## Development
+FoodRush is a modern, responsive multi-portal food ordering and delivery platform built with React, TypeScript, Vite, Tailwind CSS, shadcn/ui, TanStack Router, Node.js/Express, and Supabase PostgreSQL.
 
+## Portals & Routes
+
+- **Public:** `/` (Landing), `/explore` (Dish Discovery), `/restaurants` (Directory), `/offers` (Coupons), `/community`, `/login`, `/register`
+- **Customer Portal:** `/customer` (Dashboard, Recommendations, Orders, Favorites, Smart Meal Planner, Group Ordering, Food Comparison, Sustainability Dashboard, RushPoints Rewards, Profile & Addresses)
+- **Restaurant Owner Portal:** `/restaurant-panel` (Orders, Menu CRUD, Inventory, Analytics, Offers, Reviews, Settings & Staff)
+- **Delivery Partner Portal:** `/delivery` (Online/Offline Toggle, Incoming Requests, 7-Step Live Workflow, History, Earnings, Profile)
+- **Super Admin Portal (Separate Access):** `/admin-login` → `/admin` (Users, Restaurant Approvals, Fleet, Orders, Complaints, Coupons, Platform Analytics, Audit Logs)
+
+## Architecture
+
+- `src/` — React + TypeScript frontend (Tailwind CSS, shadcn/ui, Recharts, TanStack Router, LocalStorage demo store + typed REST & Realtime clients in `src/services/`)
+- `backend/` — Node.js + Express + TypeScript REST API (`/api/*`) with Zod validation, JWT + DB-backed RBAC, rate limiting, server-side checkout totals, and Razorpay-ready webhook verification
+- `supabase/` — Complete PostgreSQL schema migration (`20261225000000_foodrush_complete_schema.sql`), RLS policies, atomic delivery assignment RPC, storage buckets, `seed.sql`, and `promote_admin.sql`
+- `docs/` — [API Documentation](docs/API_DOCUMENTATION.md), [Database Schema](docs/DATABASE_SCHEMA.md), and [Setup Guide](docs/SETUP_GUIDE.md)
+
+## Quick Start
+
+### Frontend
 ```sh
 npm install
 npm run dev
 ```
 
-Set `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, and
-`VITE_STRIPE_PUBLISHABLE_KEY` in the local environment. Stripe checkout is
-disabled unless the publishable key is a test key (`pk_test_...`).
-
-## Database and payment setup
-
-The ordered database migrations are in `drizzle/migrations`. Configure
-`DATABASE_URL` and apply the migrations with:
-
+### Backend API
 ```sh
-npx drizzle-kit migrate
+cd backend
+cp .env.example .env
+# Add SUPABASE_URL, SUPABASE_ANON_KEY, and SUPABASE_SERVICE_ROLE_KEY
+npm install
+npm run dev
 ```
 
-Deploy the Supabase Edge Functions and configure server-side secrets:
+Health check: `http://localhost:5000/api/health`
 
-```sh
-supabase secrets set STRIPE_SECRET_KEY=sk_test_... STRIPE_WEBHOOK_SECRET=whsec_... APP_URL=https://your-app.example
-```
+### Set Super Admin in Supabase
+Public signup never creates `super_admin` accounts. After registering your admin email normally, run `supabase/promote_admin.sql` in the Supabase SQL Editor.
 
-The Edge Function runtime must also provide `SUPABASE_URL`,
-`SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY`. Configure a Stripe test
-webhook endpoint for `checkout.session.completed` and
-`checkout.session.expired`, pointing to the deployed `stripe-webhook` function.
-The webhook function has JWT verification disabled because it authenticates
-requests with Stripe's signature; checkout-session creation requires a valid
-Supabase user token.
-
-Paid orders are created from current database menu prices in the `create_order`
-database function. The browser cannot supply final totals or mark orders paid.
-Only the verified Stripe webhook changes a pending payment to paid.
-
-## Portals
-
-- Customer: `/customer`
-- Restaurant: `/restaurant-panel`
-- Admin: `/admin`
-
-Public signup creates a customer account only. An administrator can associate
-an existing account with a restaurant from the admin portal. Existing
-restaurant-owner role assignments without a restaurant membership will not see
-orders until associated.
-
-## Realtime and remaining deployment work
-
-Order and notification updates currently use Supabase Realtime, protected by
-database row-level security. This project does not run a Socket.IO server; a
-Socket.IO deployment would require a separately hosted persistent server and
-client integration.
-
-Before production use, complete the live Supabase migration and Edge Function
-deployment, set only Stripe test-mode keys for this assignment, and run the
-automated suite. The local automated tests cover UI-side pricing, cart behavior,
-and logic; live database RLS, Stripe signatures, and webhook retries still need
-environment-backed integration tests.
+## Security Notes
+- Never commit `.env` or `backend/.env` files.
+- Keep `SUPABASE_SERVICE_ROLE_KEY` strictly on the backend.
+- Prices, coupons, and role permissions are validated server-side.
