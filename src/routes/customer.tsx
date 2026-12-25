@@ -116,25 +116,24 @@ function CustomerPortalPage() {
   const activeGroup = state.groupOrders.find((g) => g.id === activeGroupId) ?? state.groupOrders[0];
 
   return (
-    <div className="bg-[#FFF4F1] min-h-screen pb-16">
-      <div className="border-b-[1.5px] border-[#111014] bg-[#FF8A7A] px-4 py-8 sm:px-6 text-[#111014]">
+    <div className="bg-background min-h-screen pb-16">
+      <div className="border-b border-border bg-secondary px-5 py-10 sm:px-8">
         <div className="mx-auto max-w-7xl flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="eyebrow text-[#111014]/75">Customer Hub · Playful Dining</p>
-            <h1 className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight mt-1">
-              Hey {(currentUser?.name ?? "Foodie").split(" ")[0]},{" "}
-              <span className="font-serif-editorial italic font-normal">what’s good?</span>
+            <p className="eyebrow">Customer Account</p>
+            <h1 className="font-editorial text-3xl sm:text-4xl font-normal tracking-tight mt-1">
+              Welcome back, {(currentUser?.name ?? "Foodie").split(" ")[0]}
             </h1>
-            <p className="text-xs font-semibold mt-1.5 flex items-center gap-1">
-              <MapPin className="size-3.5" /> {state.activeCity} · {loyaltyTier} Member
+            <p className="text-xs text-muted-foreground mt-1.5 flex items-center gap-1">
+              <MapPin className="size-3.5 text-[#874F56]" /> {state.activeCity} · {loyaltyTier} Member
             </p>
           </div>
-          <Button asChild className="rounded-full border-[1.5px] border-[#111014] bg-[#FDE067] text-[#111014] hover:bg-white font-bold">
-            <Link to="/explore">Order Food</Link>
+          <Button asChild className="rounded-md bg-[#874F56] hover:bg-[#734248] text-white">
+            <Link to="/explore">Browse Menu</Link>
           </Button>
         </div>
       </div>
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+      <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8">
 
       {/* Tab Navigation */}
       <div className="mb-6 flex gap-1.5 overflow-x-auto scrollbar-hide border-b border-border pb-3">
@@ -162,7 +161,7 @@ function CustomerPortalPage() {
       {tab === "overview" && (
         <div className="space-y-6">
           {activeOrder && (
-            <div className="flex flex-col justify-between gap-4 rounded-2xl border-[1.5px] border-[#111014] bg-[#1B47F5] p-6 text-white shadow-[5px_5px_0_#111014] sm:flex-row sm:items-center">
+            <div className="flex flex-col justify-between gap-4 rounded-lg border border-border bg-[#242424] p-6 text-white sm:flex-row sm:items-center">
               <div>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/25 px-2.5 py-0.5 text-[10px] font-bold text-emerald-300">
                   <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" /> ACTIVE ORDER · {activeOrder.id}

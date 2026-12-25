@@ -149,15 +149,15 @@ function RestaurantPanelPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-6">
       {/* Header */}
-      <div className="flex flex-col gap-3 rounded-2xl border-[1.5px] border-[#111014] bg-[#E4F0FF] p-6 shadow-[5px_5px_0_#1B47F5] sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 rounded-lg border border-border bg-secondary p-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3.5">
-          <div className="flex size-12 items-center justify-center rounded-xl border-[1.5px] border-[#111014] bg-[#1B47F5] text-white">
-            <ChefHat className="size-6" />
+          <div className="flex size-11 items-center justify-center rounded-md border border-border bg-background text-[#874F56]">
+            <ChefHat className="size-5" />
           </div>
           <div>
-            <p className="eyebrow text-[#1B47F5]">Kitchen Ops · Command Center</p>
-            <h1 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#111014]">{activeRestaurant.name}</h1>
-            <p className="text-xs font-medium text-[#111014]/70">{activeRestaurant.address}</p>
+            <p className="eyebrow">Restaurant Operations</p>
+            <h1 className="font-editorial text-2xl sm:text-3xl font-normal tracking-tight text-foreground">{activeRestaurant.name}</h1>
+            <p className="text-xs text-muted-foreground">{activeRestaurant.address}</p>
           </div>
         </div>
         <div className="flex items-center gap-3">
@@ -212,15 +212,15 @@ function RestaurantPanelPage() {
                   <AreaChart data={SALES_SERIES}>
                     <defs>
                       <linearGradient id="restRev" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#1B47F5" stopOpacity={0.3} />
-                        <stop offset="95%" stopColor="#1B47F5" stopOpacity={0} />
+                        <stop offset="5%" stopColor="#874F56" stopOpacity={0.22} />
+                        <stop offset="95%" stopColor="#874F56" stopOpacity={0} />
                       </linearGradient>
                     </defs>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#E4F0FF" />
-                    <XAxis dataKey="day" fontSize={12} stroke="#111014" />
-                    <YAxis fontSize={12} stroke="#111014" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#E9E9E7" />
+                    <XAxis dataKey="day" fontSize={12} stroke="#777777" />
+                    <YAxis fontSize={12} stroke="#777777" />
                     <Tooltip formatter={(v: number) => `₹${v.toLocaleString("en-IN")}`} />
-                    <Area type="monotone" dataKey="revenue" stroke="#1B47F5" strokeWidth={2.5} fill="url(#restRev)" />
+                    <Area type="monotone" dataKey="revenue" stroke="#874F56" strokeWidth={2} fill="url(#restRev)" />
                   </AreaChart>
                 </ResponsiveContainer>
               </div>
@@ -405,8 +405,8 @@ function RestaurantPanelPage() {
                   <XAxis dataKey="day" fontSize={12} />
                   <YAxis fontSize={12} />
                   <Tooltip />
-                  <Bar dataKey="orders" fill="#1B47F5" radius={[4, 4, 0, 0]} name="Orders" />
-                  <Bar dataKey="cancelled" fill="#E63B2E" radius={[4, 4, 0, 0]} name="Cancelled" />
+                  <Bar dataKey="orders" fill="#242424" radius={[3, 3, 0, 0]} name="Orders" />
+                  <Bar dataKey="cancelled" fill="#874F56" radius={[3, 3, 0, 0]} name="Cancelled" />
                 </BarChart>
               </ResponsiveContainer>
             </div>

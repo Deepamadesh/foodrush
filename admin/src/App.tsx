@@ -125,49 +125,49 @@ export function App() {
 
   if (!authed) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#230F2B] p-4">
-        <div className="w-full max-w-md rounded-2xl border-[2px] border-[#111014] bg-[#F8F7F4] p-9 shadow-[10px_10px_0_#9BE8C8]">
+      <div className="min-h-screen flex items-center justify-center bg-[#F7F7F5] p-4">
+        <div className="w-full max-w-md rounded-lg border border-[#E9E9E7] bg-[#FFFFFF] p-9">
           <div className="text-center mb-7">
-            <span className="inline-block rounded-full border-[1.5px] border-[#111014] bg-[#FDE067] px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#111014]">
-              FoodRush · Control Room
-            </span>
-            <h1 className="mt-3 font-display text-4xl font-extrabold text-[#111014]">Admin <span className="font-serif-editorial italic font-normal text-[#1B47F5]">Sign In</span></h1>
-            <p className="mt-1.5 text-xs text-[#58555E]">
-              Isolated analytical console for FoodRush operations.
+            <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#777777]">
+              FoodRush · Administration
+            </p>
+            <h1 className="mt-2 font-display text-3xl font-normal text-[#242424]">Admin Sign In</h1>
+            <p className="mt-1.5 text-xs text-[#777777]">
+              Authorized access for platform operations and approvals.
             </p>
           </div>
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
-              <label className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-[#111014]">Admin Email</label>
+              <label className="mb-1 block text-xs font-medium text-[#242424]">Email</label>
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full rounded-lg border-[1.5px] border-[#111014] bg-white px-3.5 py-2.5 text-sm focus:outline-none"
+                className="w-full rounded-md border border-[#E9E9E7] bg-[#FFFFFF] px-3.5 py-2 text-sm focus:border-[#874F56] focus:outline-none"
                 required
               />
             </div>
             <div>
-              <label className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-[#111014]">Password</label>
+              <label className="mb-1 block text-xs font-medium text-[#242424]">Password</label>
               <input
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter password"
-                className="w-full rounded-lg border-[1.5px] border-[#111014] bg-white px-3.5 py-2.5 text-sm focus:outline-none"
+                className="w-full rounded-md border border-[#E9E9E7] bg-[#FFFFFF] px-3.5 py-2 text-sm focus:border-[#874F56] focus:outline-none"
                 required
               />
             </div>
-            {error && <p className="rounded-lg border-[1.5px] border-[#111014] bg-[#E63B2E] px-3 py-2 text-xs font-bold text-white">{error}</p>}
+            {error && <p className="rounded-md border border-[#874F56]/40 bg-[#874F56]/10 px-3 py-2 text-xs text-[#874F56]">{error}</p>}
             <button
               type="submit"
-              className="flex w-full items-center justify-center gap-2 rounded-full border-[1.5px] border-[#111014] bg-[#1B47F5] py-3 text-xs font-extrabold uppercase tracking-[0.12em] text-white hover:bg-[#111014] transition-colors cursor-pointer"
+              className="flex w-full items-center justify-center gap-2 rounded-md bg-[#874F56] py-2.5 text-xs font-medium text-white hover:opacity-90 transition-opacity cursor-pointer"
             >
-              <Lock className="size-3.5" /> Enter Control Room
+              <Lock className="size-3.5" /> Sign In
             </button>
           </form>
-          <p className="mt-5 text-center text-[11px] text-[#58555E]">
-            Demo email: <span className="font-bold text-[#111014]">admin@foodrush.in</span>
+          <p className="mt-6 text-center text-[11px] text-[#777777]">
+            Demo email: <span className="font-medium text-[#242424]">admin@foodrush.in</span>
           </p>
         </div>
       </div>
@@ -192,41 +192,37 @@ export function App() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F8F7F4] text-[#111014]">
-      <header className="sticky top-0 z-30 border-b-[1.5px] border-[#111014] bg-[#230F2B] text-white">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#242424]">
+      <header className="sticky top-0 z-30 border-b border-[#E9E9E7] bg-[#FFFFFF]/95 backdrop-blur-sm">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
-          <div className="flex items-center gap-2.5">
-            <span className="inline-flex size-8 items-center justify-center rounded-md bg-[#9BE8C8] font-display text-base font-extrabold text-[#111014]">A</span>
-            <span className="font-display text-lg font-extrabold">FOODRUSH <span className="text-[#FDE067]">ADMIN</span></span>
+          <div className="flex items-baseline gap-2">
+            <span className="font-display text-xl font-medium">FoodRush</span>
+            <span className="text-[11px] uppercase tracking-[0.14em] text-[#777777]">Admin</span>
           </div>
-          <div className="flex items-center gap-3">
-            <span className="hidden text-xs text-white/70 sm:block">{email}</span>
+          <div className="flex items-center gap-4">
+            <span className="hidden text-xs text-[#777777] sm:block">{email}</span>
             <button
               onClick={() => setAuthed(false)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-[#E63B2E] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white hover:bg-white hover:text-[#111014] cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-md border border-[#E9E9E7] bg-[#F7F7F5] px-3 py-1.5 text-xs font-medium text-[#242424] hover:bg-[#EAE8E4] cursor-pointer"
             >
-              <LogOut className="size-3" /> Sign Out
+              <LogOut className="size-3.5" /> Sign Out
             </button>
           </div>
         </div>
       </header>
 
       <main className="mx-auto max-w-7xl px-5 py-10 sm:px-8 space-y-8">
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b-[1.5px] border-[#111014] pb-5">
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#1B47F5]">Operations Control Room</p>
-            <h1 className="mt-1 font-display text-4xl font-extrabold sm:text-5xl">
-              Platform <span className="font-serif-editorial italic font-normal text-[#E63B2E]">Pulse</span>
-            </h1>
-          </div>
+        <div className="border-b border-[#E9E9E7] pb-5">
+          <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#777777]">Platform Administration</p>
+          <h1 className="mt-1 font-display text-3xl font-normal sm:text-4xl">Overview</h1>
         </div>
-        <div className="flex gap-2 overflow-x-auto pb-2">
+        <div className="flex gap-1.5 overflow-x-auto pb-2 border-b border-[#E9E9E7]">
           {tabs.map((t) => (
             <button
               key={t.id}
               onClick={() => setTab(t.id)}
-              className={`flex shrink-0 items-center gap-1.5 rounded-full border-[1.5px] border-[#111014] px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
-                tab === t.id ? "bg-[#1B47F5] text-white shadow-[3px_3px_0_#111014]" : "bg-white text-[#111014] hover:bg-[#FDE067]"
+              className={`flex shrink-0 items-center gap-1.5 rounded-md px-3.5 py-2 text-xs font-medium transition-colors cursor-pointer ${
+                tab === t.id ? "bg-[#874F56] text-white" : "text-[#777777] hover:bg-[#F7F7F5] hover:text-[#242424]"
               }`}
             >
               <t.icon className="size-3.5" /> {t.label}
@@ -257,15 +253,15 @@ export function App() {
                   <AreaChart data={MONTHLY}>
                     <defs>
                       <linearGradient id="gmv" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#1B47F5" stopOpacity={0.35} />
-                        <stop offset="95%" stopColor="#1B47F5" stopOpacity={0} />
+                        <stop offset="5%" stopColor="#874F56" stopOpacity={0.22} />
+                        <stop offset="95%" stopColor="#874F56" stopOpacity={0} />
                       </linearGradient>
                     </defs>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#E4F0FF" />
-                    <XAxis dataKey="month" fontSize={12} stroke="#111014" />
-                    <YAxis fontSize={12} stroke="#111014" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#E9E9E7" />
+                    <XAxis dataKey="month" fontSize={12} stroke="#777777" />
+                    <YAxis fontSize={12} stroke="#777777" />
                     <Tooltip formatter={(v: number) => `₹${v.toLocaleString("en-IN")}`} />
-                    <Area type="monotone" dataKey="revenue" stroke="#1B47F5" strokeWidth={2.5} fill="url(#gmv)" />
+                    <Area type="monotone" dataKey="revenue" stroke="#874F56" strokeWidth={2} fill="url(#gmv)" />
                   </AreaChart>
                 </ResponsiveContainer>
               </div>
@@ -438,8 +434,8 @@ export function App() {
                   <XAxis dataKey="month" fontSize={12} />
                   <YAxis fontSize={12} />
                   <Tooltip />
-                  <Bar dataKey="orders" fill="#1B47F5" radius={[4, 4, 0, 0]} name="Orders" />
-                  <Bar dataKey="users" fill="#9BE8C8" stroke="#111014" strokeWidth={1.2} radius={[4, 4, 0, 0]} name="Users" />
+                  <Bar dataKey="orders" fill="#242424" radius={[3, 3, 0, 0]} name="Orders" />
+                  <Bar dataKey="users" fill="#874F56" radius={[3, 3, 0, 0]} name="Users" />
                 </BarChart>
               </ResponsiveContainer>
             </div>

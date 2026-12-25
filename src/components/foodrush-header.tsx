@@ -29,11 +29,11 @@ import type { UserRole } from "@/types/foodrush";
 
 const PUBLIC_ROLES: UserRole[] = ["customer", "restaurant", "delivery"];
 
-const ROLE_META: Record<UserRole, { label: string; route: string; icon: typeof UserRound; pill: string }> = {
-  customer: { label: "Customer", route: "/customer", icon: UserRound, pill: "bg-[#FF8A7A] text-[#111014]" },
-  restaurant: { label: "Kitchen", route: "/restaurant-panel", icon: ChefHat, pill: "bg-[#E4F0FF] text-[#1B47F5]" },
-  delivery: { label: "Courier", route: "/delivery", icon: Bike, pill: "bg-[#9BE8C8] text-[#111014]" },
-  admin: { label: "Admin", route: "/admin", icon: ShieldCheck, pill: "bg-[#C9B8FF] text-[#111014]" },
+const ROLE_META: Record<UserRole, { label: string; route: string; icon: typeof UserRound }> = {
+  customer: { label: "Customer", route: "/customer", icon: UserRound },
+  restaurant: { label: "Restaurant", route: "/restaurant-panel", icon: ChefHat },
+  delivery: { label: "Delivery", route: "/delivery", icon: Bike },
+  admin: { label: "Admin", route: "/admin", icon: ShieldCheck },
 };
 
 export function FoodRushHeader() {
@@ -85,56 +85,57 @@ export function FoodRushHeader() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b-[1.5px] border-[#111014] bg-[#F8F7F4]/95 text-[#111014] backdrop-blur dark:bg-[#111014]/95 dark:text-[#F8F7F4] dark:border-white/20">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
-          {/* Bold Graphic Brand Mark */}
-          <Link to="/" className="flex items-center gap-2 shrink-0">
-            <span className="inline-flex size-8 items-center justify-center rounded-[6px] border-[1.5px] border-[#111014] bg-[#1B47F5] font-display text-lg font-extrabold text-[#FDE067]">
-              F
+      <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-sm">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
+          {/* Wordmark */}
+          <Link to="/" className="flex items-baseline gap-1 shrink-0">
+            <span className="font-editorial text-[22px] font-medium tracking-tight text-foreground">
+              FoodRush
             </span>
-            <span className="font-display text-xl font-extrabold tracking-tight">
-              FOODRUSH
-            </span>
+            <span className="size-1 rounded-full bg-[#874F56]" aria-hidden="true" />
           </Link>
 
-          {/* Center Pill Nav */}
-          <nav className="hidden items-center gap-1 rounded-full border-[1.5px] border-[#111014]/15 bg-white p-1 dark:bg-white/10 lg:flex">
+          {/* Primary Navigation */}
+          <nav className="hidden items-center gap-7 lg:flex">
             {[
               ["/", "Home"],
               ["/explore", "Dishes"],
-              ["/restaurants", "Kitchens"],
-              ["/offers", "Deals"],
-              ["/community", "Feed"],
+              ["/restaurants", "Restaurants"],
+              ["/offers", "Offers"],
+              ["/community", "Community"],
             ].map(([to, label]) => {
               const isActive = currentPath === to || (to !== "/" && currentPath.startsWith(to!));
               return (
                 <Link
                   key={to}
                   to={to as "/"}
-                  className={`rounded-full px-3.5 py-1 text-xs font-bold uppercase tracking-wider transition-colors ${
+                  className={`relative py-1 text-[13px] transition-colors ${
                     isActive
-                      ? "bg-[#111014] text-[#FDE067]"
-                      : "text-[#111014]/70 hover:text-[#111014] dark:text-white/75"
+                      ? "font-medium text-foreground"
+                      : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   {label}
+                  {isActive && (
+                    <span className="absolute inset-x-0 -bottom-[21px] h-[1.5px] bg-[#874F56]" />
+                  )}
                 </Link>
               );
             })}
           </nav>
 
-          {/* Right Controls */}
-          <div className="flex items-center gap-2">
+          {/* Right Utilities */}
+          <div className="flex items-center gap-2 sm:gap-3">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <button className={`hidden items-center gap-1.5 rounded-full border-[1.5px] border-[#111014] px-3 py-1 text-[11px] font-bold uppercase tracking-wider sm:flex cursor-pointer ${roleInfo.pill}`}>
-                  <roleInfo.icon className="size-3" />
-                  {roleInfo.label}
-                  <ChevronDown className="size-3" />
+                <button className="hidden items-center gap-1.5 rounded-md border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-secondary sm:flex cursor-pointer">
+                  <roleInfo.icon className="size-3.5 text-[#874F56]" />
+                  <span>{roleInfo.label}</span>
+                  <ChevronDown className="size-3 text-muted-foreground" />
                 </button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-48 border-[1.5px] border-[#111014] bg-white text-[#111014]">
-                <DropdownMenuLabel className="eyebrow text-[#58555E]">Switch Space</DropdownMenuLabel>
+              <DropdownMenuContent align="end" className="w-44 border-border bg-card">
+                <DropdownMenuLabel className="eyebrow px-2.5 py-1.5">Portal</DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 {PUBLIC_ROLES.map((role) => {
                   const meta = ROLE_META[role];
@@ -143,13 +144,13 @@ export function FoodRushHeader() {
                     <DropdownMenuItem
                       key={role}
                       onClick={() => handleRoleSelect(role)}
-                      className="flex items-center justify-between text-xs font-semibold cursor-pointer"
+                      className="flex items-center justify-between text-xs cursor-pointer"
                     >
                       <span className="flex items-center gap-2">
-                        <Icon className="size-3.5" />
+                        <Icon className="size-3.5 text-muted-foreground" />
                         {meta.label}
                       </span>
-                      {activeRole === role && <span className="size-2 rounded-full bg-[#1B47F5]" />}
+                      {activeRole === role && <span className="size-1.5 rounded-full bg-[#874F56]" />}
                     </DropdownMenuItem>
                   );
                 })}
@@ -159,33 +160,36 @@ export function FoodRushHeader() {
             <button
               onClick={toggleDark}
               aria-label="Toggle theme"
-              className="flex size-8 items-center justify-center rounded-full border border-current/20 hover:bg-[#FDE067] hover:text-[#111014] transition-colors"
+              className="flex size-8 items-center justify-center rounded-md text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors"
             >
-              {dark ? <Sun className="size-3.5" /> : <Moon className="size-3.5" />}
+              {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
             </button>
 
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <button
                   aria-label="Notifications"
-                  className="relative flex size-8 items-center justify-center rounded-full border border-current/20 hover:bg-[#C9B8FF] hover:text-[#111014] transition-colors"
+                  className="relative flex size-8 items-center justify-center rounded-md text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors"
                 >
-                  <Bell className="size-3.5" />
+                  <Bell className="size-4" />
                   {unreadNotifications > 0 && (
-                    <span className="absolute -right-0.5 -top-0.5 size-2.5 rounded-full border border-white bg-[#E63B2E]" />
+                    <span className="absolute right-1.5 top-1.5 size-1.5 rounded-full bg-[#874F56]" />
                   )}
                 </button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-80 border-[1.5px] border-[#111014] bg-white p-0 text-[#111014]">
-                <div className="flex items-center justify-between border-b border-[#111014]/15 bg-[#FDE067] px-3.5 py-2.5">
-                  <span className="eyebrow">Alerts</span>
-                  <button onClick={markAllNotificationsRead} className="flex items-center gap-1 text-[11px] font-bold">
-                    <CheckCheck className="size-3" /> Read all
+              <DropdownMenuContent align="end" className="w-80 border-border bg-card p-0">
+                <div className="flex items-center justify-between border-b border-border px-4 py-2.5">
+                  <span className="text-xs font-medium text-foreground">Notifications</span>
+                  <button
+                    onClick={markAllNotificationsRead}
+                    className="flex items-center gap-1 text-[11px] text-muted-foreground hover:text-foreground"
+                  >
+                    <CheckCheck className="size-3" /> Mark all read
                   </button>
                 </div>
-                <div className="max-h-72 overflow-y-auto divide-y divide-slate-100">
+                <div className="max-h-72 overflow-y-auto divide-y divide-border">
                   {visibleNotifs.length === 0 ? (
-                    <p className="p-4 text-center text-xs text-slate-500">All caught up.</p>
+                    <p className="p-5 text-center text-xs text-muted-foreground">No notifications.</p>
                   ) : (
                     visibleNotifs.map((n) => (
                       <button
@@ -194,13 +198,15 @@ export function FoodRushHeader() {
                           markNotificationRead(n.id);
                           if (n.link) navigate({ to: n.link as "/" });
                         }}
-                        className={`flex w-full flex-col gap-0.5 px-3.5 py-2.5 text-left hover:bg-[#E4F0FF] ${!n.isRead ? "bg-[#F8F7F4]" : ""}`}
+                        className={`flex w-full flex-col gap-0.5 px-4 py-3 text-left transition-colors hover:bg-secondary ${
+                          !n.isRead ? "bg-secondary/50" : ""
+                        }`}
                       >
-                        <div className="flex justify-between gap-2 text-xs font-bold">
-                          <span>{n.title}</span>
-                          <span className="text-[10px] font-normal text-slate-500">{n.createdAt}</span>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-xs font-medium text-foreground">{n.title}</span>
+                          <span className="text-[10px] text-muted-foreground shrink-0">{n.createdAt}</span>
                         </div>
-                        <p className="text-xs text-slate-600 line-clamp-2">{n.message}</p>
+                        <p className="text-xs text-muted-foreground line-clamp-2">{n.message}</p>
                       </button>
                     ))
                   )}
@@ -211,42 +217,43 @@ export function FoodRushHeader() {
             <button
               onClick={() => setCartOpen(true)}
               aria-label={`Open bag, ${cartTotals.itemCount} items`}
-              className="flex items-center gap-1.5 rounded-full border-[1.5px] border-[#111014] bg-[#E63B2E] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-white fr-pop"
+              className="flex items-center gap-2 rounded-md border border-foreground bg-foreground px-3 py-1.5 text-xs font-medium text-background transition-opacity hover:opacity-88 cursor-pointer"
             >
               <ShoppingBag className="size-3.5" />
               <span className="hidden sm:inline">Bag</span>
-              <span className="rounded-full bg-[#FDE067] px-1.5 text-[10px] font-extrabold text-[#111014]">
-                {cartTotals.itemCount}
-              </span>
+              <span className="tabular-nums text-[11px] opacity-80">{cartTotals.itemCount}</span>
             </button>
 
             {currentUser ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <button className="hidden size-8 items-center justify-center rounded-full border-[1.5px] border-[#111014] bg-[#C9B8FF] text-[11px] font-extrabold text-[#111014] md:flex">
+                  <button className="hidden size-8 items-center justify-center rounded-md border border-border bg-secondary text-[11px] font-medium text-foreground md:flex cursor-pointer">
                     {currentUser.avatarInitials}
                   </button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-48 border-[1.5px] border-[#111014] bg-white text-[#111014]">
+                <DropdownMenuContent align="end" className="w-48 border-border bg-card">
                   <DropdownMenuLabel>
-                    <p className="text-xs font-bold">{currentUser.name}</p>
-                    <p className="text-[11px] font-normal text-slate-500">{currentUser.email}</p>
+                    <p className="text-xs font-medium">{currentUser.name}</p>
+                    <p className="text-[11px] font-normal text-muted-foreground">{currentUser.email}</p>
                   </DropdownMenuLabel>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem asChild><Link to={roleInfo.route as "/"}>{roleInfo.label} Portal</Link></DropdownMenuItem>
                   <DropdownMenuItem asChild><Link to="/orders">Orders</Link></DropdownMenuItem>
+                  <DropdownMenuItem asChild><Link to="/checkout">Checkout</Link></DropdownMenuItem>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem onClick={logoutDemo} className="text-[#E63B2E]">
+                  <DropdownMenuItem onClick={logoutDemo} className="text-[#874F56]">
                     <LogOut className="mr-2 size-3.5" /> Sign Out
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
             ) : (
-              <Link to="/login" className="hidden text-xs font-bold underline md:inline">Sign in</Link>
+              <Link to="/login" className="hidden text-xs font-medium text-foreground hover:text-[#874F56] md:inline">
+                Sign in
+              </Link>
             )}
 
             <button
-              className="flex size-8 items-center justify-center rounded-full lg:hidden"
+              className="flex size-8 items-center justify-center rounded-md lg:hidden"
               onClick={() => setMobileOpen((v) => !v)}
               aria-label="Toggle menu"
             >
@@ -256,10 +263,17 @@ export function FoodRushHeader() {
         </div>
 
         {mobileOpen && (
-          <div className="border-t-[1.5px] border-[#111014] bg-[#FDE067] px-4 pb-5 pt-3 text-[#111014] lg:hidden">
-            <nav className="flex flex-col divide-y divide-[#111014]/15">
-              {[["/", "Home"], ["/explore", "Dishes"], ["/restaurants", "Kitchens"], ["/offers", "Deals"], ["/community", "Feed"], ["/orders", "Orders"]].map(([to, label]) => (
-                <Link key={to} to={to as "/"} onClick={() => setMobileOpen(false)} className="py-2.5 font-display text-2xl font-bold">
+          <div className="border-t border-border bg-background px-5 pb-6 pt-3 lg:hidden">
+            <nav className="flex flex-col divide-y divide-border">
+              {[
+                ["/", "Home"],
+                ["/explore", "Dishes"],
+                ["/restaurants", "Restaurants"],
+                ["/offers", "Offers"],
+                ["/community", "Community"],
+                ["/orders", "Orders"],
+              ].map(([to, label]) => (
+                <Link key={to} to={to as "/"} onClick={() => setMobileOpen(false)} className="py-3 text-sm font-medium text-foreground">
                   {label}
                 </Link>
               ))}
@@ -269,7 +283,9 @@ export function FoodRushHeader() {
                 <button
                   key={role}
                   onClick={() => handleRoleSelect(role)}
-                  className={`rounded-full border-[1.5px] border-[#111014] py-2 text-[11px] font-bold uppercase ${activeRole === role ? "bg-[#111014] text-[#FDE067]" : "bg-white"}`}
+                  className={`rounded-md border py-2 text-xs font-medium ${
+                    activeRole === role ? "border-[#874F56] bg-[#874F56] text-white" : "border-border text-foreground"
+                  }`}
                 >
                   {ROLE_META[role].label}
                 </button>

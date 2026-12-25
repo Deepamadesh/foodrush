@@ -86,16 +86,16 @@ export function RushBot() {
       {open && (
         <div className="fixed bottom-20 right-4 z-50 flex w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-2xl animate-in slide-in-from-bottom-4 duration-200 sm:right-6">
           {/* Header */}
-          <div className="flex items-center justify-between border-b-[1.5px] border-[#111014] bg-[#1B47F5] px-4 py-3 text-white">
+          <div className="flex items-center justify-between border-b border-border bg-[#242424] px-4 py-3 text-white">
             <div className="flex items-center gap-2.5">
-              <div className="flex size-8 items-center justify-center rounded-full border-[1.5px] border-[#111014] bg-[#FDE067] text-[#111014]">
-                <Bot className="size-4" />
+              <div className="flex size-7 items-center justify-center rounded-md bg-[#874F56] text-white">
+                <Bot className="size-3.5" />
               </div>
               <div>
-                <p className="text-sm font-bold leading-tight flex items-center gap-1.5">
-                  RushBot <Sparkles className="size-3 text-[#FDE067]" />
+                <p className="text-xs font-semibold leading-tight flex items-center gap-1.5">
+                  RushBot <Sparkles className="size-3 text-[#EAE8E4]" />
                 </p>
-                <p className="text-[10px] uppercase tracking-widest text-white/75">Menu Sidekick · Demo</p>
+                <p className="text-[10px] text-white/65">Menu assistant · Demo</p>
               </div>
             </div>
             <button onClick={() => setOpen(false)} className="rounded-lg p-1 text-white/70 hover:bg-white/10 hover:text-white" aria-label="Close RushBot">
@@ -181,11 +181,11 @@ export function RushBot() {
       {/* Floating button */}
       <button
         onClick={() => setOpen((v) => !v)}
-        className="fixed bottom-5 right-4 z-40 flex items-center gap-2 rounded-full border-[1.5px] border-[#111014] bg-[#FDE067] px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider text-[#111014] fr-pop sm:right-6"
+        className="fixed bottom-5 right-4 z-40 flex items-center gap-2 rounded-md border border-[#242424] bg-[#242424] px-3.5 py-2 text-xs font-medium text-white shadow-sm transition-colors hover:bg-[#874F56] hover:border-[#874F56] sm:right-6 cursor-pointer"
         aria-label="Toggle RushBot food assistant"
       >
-        {open ? <X className="size-4" /> : <Bot className="size-4" />}
-        <span className="hidden sm:inline">{open ? "Close" : "RushBot"}</span>
+        {open ? <X className="size-3.5" /> : <Bot className="size-3.5" />}
+        <span className="hidden sm:inline">{open ? "Close" : "Assistant"}</span>
       </button>
     </>
   );

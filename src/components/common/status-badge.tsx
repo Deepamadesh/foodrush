@@ -5,15 +5,15 @@ const STATUS_CONFIG: Record<
   OrderStatus,
   { label: string; className: string; icon: typeof Clock }
 > = {
-  placed: { label: "Placed", className: "bg-[#E4F0FF] text-[#1B47F5] border-[#1B47F5]/30", icon: Clock },
-  confirmed: { label: "Confirmed", className: "bg-[#C9B8FF]/45 text-[#230F2B] border-[#230F2B]/20", icon: CheckCircle2 },
-  preparing: { label: "Cooking", className: "bg-[#FDE067] text-[#111014] border-[#111014]/25", icon: ChefHat },
-  ready: { label: "Ready", className: "bg-[#FF8A7A]/35 text-[#111014] border-[#111014]/25", icon: PackageCheck },
-  picked_up: { label: "Picked Up", className: "bg-[#9BE8C8] text-[#111014] border-[#111014]/25", icon: Truck },
-  out_for_delivery: { label: "En Route", className: "bg-[#1B47F5] text-white border-[#1B47F5]", icon: Truck },
-  delivered: { label: "Delivered", className: "bg-[#9BE8C8]/70 text-[#0B3D2C] border-[#0B3D2C]/25", icon: CheckCircle2 },
-  rejected: { label: "Rejected", className: "bg-[#E63B2E] text-white border-[#E63B2E]", icon: XCircle },
-  cancelled: { label: "Cancelled", className: "bg-[#EFEEE9] text-[#58555E] border-[#111014]/15", icon: AlertCircle },
+  placed: { label: "Placed", className: "bg-[#F7F7F5] text-[#242424] border-[#E9E9E7]", icon: Clock },
+  confirmed: { label: "Confirmed", className: "bg-[#EAE8E4] text-[#242424] border-[#DEDBD5]", icon: CheckCircle2 },
+  preparing: { label: "Preparing", className: "bg-[#F7F7F5] text-[#874F56] border-[#874F56]/30", icon: ChefHat },
+  ready: { label: "Ready", className: "bg-[#EAE8E4] text-[#242424] border-[#242424]/20", icon: PackageCheck },
+  picked_up: { label: "Picked up", className: "bg-[#F7F7F5] text-[#242424] border-[#242424]/20", icon: Truck },
+  out_for_delivery: { label: "On the way", className: "bg-[#874F56]/10 text-[#874F56] border-[#874F56]/35", icon: Truck },
+  delivered: { label: "Delivered", className: "bg-[#242424] text-white border-[#242424]", icon: CheckCircle2 },
+  rejected: { label: "Rejected", className: "bg-[#874F56] text-white border-[#874F56]", icon: XCircle },
+  cancelled: { label: "Cancelled", className: "bg-[#F7F7F5] text-[#777777] border-[#E9E9E7]", icon: AlertCircle },
 };
 
 export function OrderStatusBadge({ status }: { status: OrderStatus }) {
