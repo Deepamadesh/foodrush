@@ -1,5 +1,5 @@
 import { QueryClientProvider } from "@tanstack/react-query";
-import { Outlet, HeadContent, Scripts, createRootRouteWithContext } from "@tanstack/react-router";
+import { Outlet, HeadContent, Scripts, createRootRouteWithContext, useRouterState } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { Toaster } from "sonner";
 
@@ -54,17 +54,19 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const isAdminArea = pathname.startsWith("/admin");
 
   return (
     <QueryClientProvider client={queryClient}>
       <FoodRushStoreProvider>
         <div className="flex min-h-screen flex-col bg-background text-foreground">
-          <FoodRushHeader />
+          {!isAdminArea && <FoodRushHeader />}
           <main className="flex-1">
             <Outlet />
           </main>
-          <FoodRushFooter />
-          <RushBot />
+          {!isAdminArea && <FoodRushFooter />}
+          {!isAdminArea && <RushBot />}
         </div>
         <Toaster richColors position="top-center" />
       </FoodRushStoreProvider>

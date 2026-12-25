@@ -41,7 +41,6 @@ export function FoodRushFooter() {
               <li><Link to="/customer" className="hover:text-white transition-colors">Customer Portal</Link></li>
               <li><Link to="/restaurant-panel" className="hover:text-white transition-colors">Restaurant Owner Portal</Link></li>
               <li><Link to="/delivery" className="hover:text-white transition-colors">Delivery Partner Portal</Link></li>
-              <li><Link to="/admin-login" className="hover:text-white transition-colors">Admin Login</Link></li>
             </ul>
           </div>
 

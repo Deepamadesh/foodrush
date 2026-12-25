@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, createFileRoute } from "@tanstack/react-router";
+import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
 import {
   AlertCircle,
   BarChart3,
@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   ClipboardList,
   LayoutDashboard,
+  LogOut,
   ShieldCheck,
   Store,
   Tag,
@@ -41,6 +42,7 @@ function AdminPortalPage() {
   const {
     state,
     currentUser,
+    logoutDemo,
     approveRestaurant,
     toggleUserStatus,
     togglePartnerStatus,
@@ -48,6 +50,7 @@ function AdminPortalPage() {
     toggleCoupon,
     deleteCoupon,
   } = useFoodRush();
+  const navigate = useNavigate();
 
   const [tab, setTab] = useState<AdminTab>("overview");
   const [userSearch, setUserSearch] = useState("");
@@ -92,11 +95,24 @@ function AdminPortalPage() {
             <p className="text-xs text-muted-foreground">Monitor users, restaurants, riders, orders, complaints & growth.</p>
           </div>
         </div>
-        {pendingApprovals.length > 0 && (
-          <Button size="sm" variant="outline" onClick={() => setTab("restaurants")} className="border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100">
-            {pendingApprovals.length} Pending Approval(s)
+        <div className="flex items-center gap-2">
+          {pendingApprovals.length > 0 && (
+            <Button size="sm" variant="outline" onClick={() => setTab("restaurants")} className="border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100">
+              {pendingApprovals.length} Pending Approval(s)
+            </Button>
+          )}
+          <Button
+            size="sm"
+            variant="ghost"
+            onClick={() => {
+              logoutDemo();
+              navigate({ to: "/admin-login" });
+            }}
+            className="gap-1.5 text-xs text-destructive hover:bg-destructive/10 hover:text-destructive"
+          >
+            <LogOut className="size-3.5" /> Sign Out
           </Button>
-        )}
+        </div>
       </div>
 
       {/* Tabs */}
