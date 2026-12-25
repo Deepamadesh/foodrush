@@ -52,6 +52,14 @@ export function FoodRushHeader() {
   const [cartOpen, setCartOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [dark, setDark] = useState(false);
+  const [badgePop, setBadgePop] = useState(false);
+
+  useEffect(() => {
+    if (cartTotals.itemCount === 0) return;
+    setBadgePop(true);
+    const t = setTimeout(() => setBadgePop(false), 360);
+    return () => clearTimeout(t);
+  }, [cartTotals.itemCount]);
 
   useEffect(() => {
     const saved = localStorage.getItem("foodrush-theme");
@@ -217,11 +225,13 @@ export function FoodRushHeader() {
             <button
               onClick={() => setCartOpen(true)}
               aria-label={`Open bag, ${cartTotals.itemCount} items`}
-              className="flex items-center gap-2 rounded-md border border-foreground bg-foreground px-3 py-1.5 text-xs font-medium text-background transition-opacity hover:opacity-88 cursor-pointer"
+              className="btn-press flex items-center gap-2 rounded-full bg-[#2C2A27] px-3.5 py-1.5 text-xs font-medium text-[#FBF9F5] transition-colors hover:bg-[#C98A73] cursor-pointer"
             >
               <ShoppingBag className="size-3.5" />
               <span className="hidden sm:inline">Bag</span>
-              <span className="tabular-nums text-[11px] opacity-80">{cartTotals.itemCount}</span>
+              <span className={`inline-flex min-w-4 items-center justify-center rounded-full bg-[#FAF0EA] px-1 text-[10px] font-bold text-[#2C2A27] tabular-nums ${badgePop ? "animate-badge-pop" : ""}`}>
+                {cartTotals.itemCount}
+              </span>
             </button>
 
             {currentUser ? (

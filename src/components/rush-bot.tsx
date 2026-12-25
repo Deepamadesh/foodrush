@@ -181,11 +181,11 @@ export function RushBot() {
       {/* Floating button */}
       <button
         onClick={() => setOpen((v) => !v)}
-        className="fixed bottom-5 right-4 z-40 flex items-center gap-2 rounded-md border border-[#242424] bg-[#242424] px-3.5 py-2 text-xs font-medium text-white shadow-sm transition-colors hover:bg-[#874F56] hover:border-[#874F56] sm:right-6 cursor-pointer"
+        className="btn-press fixed bottom-5 right-4 z-40 flex items-center gap-2 rounded-full border border-[#E7E2D9] bg-[#2C2A27] px-4 py-2.5 text-xs font-medium text-[#FBF9F5] shadow-md transition-colors hover:bg-[#C98A73] sm:right-6 cursor-pointer"
         aria-label="Toggle RushBot food assistant"
       >
         {open ? <X className="size-3.5" /> : <Bot className="size-3.5" />}
-        <span className="hidden sm:inline">{open ? "Close" : "Assistant"}</span>
+        <span className="hidden sm:inline">{open ? "Close" : "RushBot"}</span>
       </button>
     </>
   );

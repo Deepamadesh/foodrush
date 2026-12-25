@@ -6,13 +6,13 @@ export function FoodRushFooter() {
   const { resetDemoData } = useFoodRush();
 
   return (
-    <footer className="border-t border-border bg-secondary text-foreground">
+    <footer className="border-t border-[#E7E2D9] bg-[#FFFFFF] text-[#2C2A27]">
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-5 space-y-3">
-            <div className="flex items-baseline gap-1">
-              <span className="font-editorial text-2xl font-medium">FoodRush</span>
-              <span className="size-1 rounded-full bg-[#874F56]" />
+            <div className="flex items-baseline gap-1.5">
+              <span className="font-display text-2xl font-medium">FoodRush</span>
+              <span className="size-1.5 rounded-full bg-[#C98A73]" />
             </div>
             <p className="max-w-xs text-xs leading-relaxed text-muted-foreground">
               Curated neighbourhood dining and multi-vendor ordering built for clarity, restraint, and everyday reliability.

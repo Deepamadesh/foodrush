@@ -5,21 +5,22 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * FoodRush — Contemporary Premium Minimalism
- * Pure White #FFFFFF · Soft Off-White #F7F7F5 · Deep Charcoal #242424
- * Neutral Grey #777777 · Muted Burgundy #874F56 · Soft Stone #EAE8E4
- * Border #E9E9E7
+ * FoodRush — Warm Ivory & Strategic Aesthetic Accents
+ * Foundation: Warm Ivory #FBF9F5 · Soft White #FFFFFF · Light Cream #F4F0E8
+ * Ink: #2C2A27 · Warm Grey: #726E66 · Border: #E7E2D9
+ * Accents: Sage #A3B19B · Peach #F0C9B5 · Dusty Rose #D4A5A5
+ *          Butter #EDE0B2 · Terracotta #C98A73 · Lavender #C7BED9
  */
 
 @theme inline {
-  --font-display: "Newsreader", Georgia, serif;
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
-  --radius-xl: 10px;
-  --radius-2xl: 12px;
-  --radius-3xl: 14px;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-2xl: 22px;
+  --radius-3xl: 28px;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -39,60 +40,70 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-burgundy: #874f56;
-  --color-stone: #eae8e4;
-  --color-navy: #242424;
-  --color-navy-deep: #242424;
-  --color-rating: #874f56;
-  --color-success: #3e6b4f;
+  --color-sage: #a3b19b;
+  --color-sage-soft: #edf1ea;
+  --color-peach: #f0c9b5;
+  --color-peach-soft: #faf0ea;
+  --color-rose: #d4a5a5;
+  --color-rose-soft: #f7ecec;
+  --color-butter: #ede0b2;
+  --color-butter-soft: #faf6e6;
+  --color-terracotta: #c98a73;
+  --color-terracotta-soft: #f5eae5;
+  --color-lavender: #c7bed9;
+  --color-lavender-soft: #f2eff7;
+  --color-navy: #2c2a27;
+  --color-navy-deep: #2c2a27;
+  --color-rating: #c98a73;
+  --color-success: #6f8665;
   --color-success-foreground: #ffffff;
 }
 
 :root {
-  --font-display: "Newsreader", Georgia, serif;
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --radius: 0.375rem;
-  --background: #ffffff;
-  --foreground: #242424;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --radius: 0.75rem;
+  --background: #fbf9f5;
+  --foreground: #2c2a27;
   --card: #ffffff;
-  --card-foreground: #242424;
+  --card-foreground: #2c2a27;
   --popover: #ffffff;
-  --popover-foreground: #242424;
-  --primary: #874f56;
+  --popover-foreground: #2c2a27;
+  --primary: #c98a73;
   --primary-foreground: #ffffff;
-  --secondary: #f7f7f5;
-  --secondary-foreground: #242424;
-  --muted: #f7f7f5;
-  --muted-foreground: #777777;
-  --accent: #eae8e4;
-  --accent-foreground: #242424;
-  --destructive: #874f56;
+  --secondary: #f4f0e8;
+  --secondary-foreground: #2c2a27;
+  --muted: #f4f0e8;
+  --muted-foreground: #726e66;
+  --accent: #edf1ea;
+  --accent-foreground: #2c2a27;
+  --destructive: #c4746f;
   --destructive-foreground: #ffffff;
-  --border: #e9e9e7;
-  --input: #e2e2df;
-  --ring: #874f56;
+  --border: #e7e2d9;
+  --input: #dfd9ce;
+  --ring: #c98a73;
 }
 
 .dark {
-  --background: #171717;
-  --foreground: #f2f2f0;
-  --card: #1f1f1e;
-  --card-foreground: #f2f2f0;
-  --popover: #1f1f1e;
-  --popover-foreground: #f2f2f0;
-  --primary: #a66c73;
-  --primary-foreground: #ffffff;
-  --secondary: #262625;
-  --secondary-foreground: #f2f2f0;
-  --muted: #262625;
-  --muted-foreground: #a0a09d;
-  --accent: #2e2e2c;
-  --accent-foreground: #f2f2f0;
-  --destructive: #a66c73;
-  --destructive-foreground: #ffffff;
-  --border: #30302e;
-  --input: #3a3a37;
-  --ring: #a66c73;
+  --background: #1f1e1b;
+  --foreground: #f4f0e8;
+  --card: #282622;
+  --card-foreground: #f4f0e8;
+  --popover: #282622;
+  --popover-foreground: #f4f0e8;
+  --primary: #d9a08a;
+  --primary-foreground: #1f1e1b;
+  --secondary: #32302b;
+  --secondary-foreground: #f4f0e8;
+  --muted: #32302b;
+  --muted-foreground: #b2ada3;
+  --accent: #383630;
+  --accent-foreground: #f4f0e8;
+  --destructive: #d4a5a5;
+  --destructive-foreground: #1f1e1b;
+  --border: #3d3a34;
+  --input: #47443c;
+  --ring: #d9a08a;
 }
 
 @layer base {
@@ -110,24 +121,21 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   h1, h2 {
-    letter-spacing: -0.025em;
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.02em;
   }
-}
-
-.font-editorial {
-  font-family: "Newsreader", Georgia, serif;
 }
 
 .eyebrow {
   font-size: 0.6875rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #777777;
+  color: #726e66;
 }
 
 @utility scrollbar-hide {
@@ -137,19 +145,48 @@
   }
 }
 
-/* Purposeful, subtle image zoom */
-.img-hover {
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+/* Gentle floating motion */
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
 }
-.group:hover .img-hover {
-  transform: scale(1.03);
+.animate-float-gentle {
+  animation: float-gentle 5.5s ease-in-out infinite;
 }
 
-/* Subtle section entrance */
-@keyframes subtle-in {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+/* Cart badge confirmation pop */
+@keyframes badge-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.28); }
+  100% { transform: scale(1); }
 }
-.animate-fade-up {
-  animation: subtle-in 0.4s ease-out both;
+.animate-badge-pop {
+  animation: badge-pop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Scroll reveal transition */
+.reveal-base {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Smooth hover zoom */
+.img-zoom {
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .img-zoom {
+  transform: scale(1.045);
+}
+
+/* Tactile button click */
+.btn-press {
+  transition: transform 0.16s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+.btn-press:active {
+  transform: scale(0.96);
 }
